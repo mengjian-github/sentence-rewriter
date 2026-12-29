@@ -1,3 +1,7 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handleAuthFallback } from "./backend/auth-fallback.mjs";
+import { handlePayApi, fulfillStripeEvent } from "./backend/pay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -230,6 +234,15 @@ function readPath(request) {
 }
 
 async function handleApi(request, env) {
+  const pathUrl = new URL(request.url);
+  if (pathUrl.pathname.startsWith("/api/auth/")) {
+    const authFallback = await handleAuthFallback(request, env);
+    if (authFallback) return authFallback;
+  }
+  if (pathUrl.pathname.startsWith("/api/pay/")) {
+    const payResponse = await handlePayApi(request, env);
+    if (payResponse) return payResponse;
+  }
   const url = new URL(request.url);
   if (url.pathname === "/api/_site/contact" && request.method === "POST") {
     let body;
@@ -288,6 +301,12 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
+
     const api = await handleApi(request, env);
     if (api) return api;
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
