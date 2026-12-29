@@ -29,7 +29,7 @@
     {
       "id": "how-it-works-summary",
       "title": "How the rewriting works",
-      "body": "Every alternative comes from rewrite rules that run on your device, not from a cloud model. That is why the tool can show you exactly what changed — and why, when no safe change exists, it says so instead of inventing one.",
+      "body": "Every alternative comes from rewrite rules that run on your device, not from a cloud model. The rules follow plain-language practice such as the [U.S. plain language guidelines](https://www.plainlanguage.gov/guidelines/). That is why the tool can show you exactly what changed — and why, when no safe change exists, it says so instead of inventing one.",
       "items": [
         {
           "title": "Why rules, not a model",
@@ -313,5 +313,6 @@
       "priceCurrency": "USD"
     },
     "browserRequirements": "Requires JavaScript"
-  }
+  },
+  "lastUpdated": "2026-12-29"
 }

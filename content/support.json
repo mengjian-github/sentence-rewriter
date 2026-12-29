@@ -19,7 +19,7 @@
     {
       "id": "what-to-write-about",
       "title": "What you can write to us about",
-      "body": "Tell us when a rewrite is wrong, when a sentence gets no suggestion you expected, or when a feature you need is missing. A sentence rephraser built on fixed rules has honest limits: it trims redundant phrases and simplifies syntax, but it will not invent alternatives when no safe change exists."
+      "body": "Tell us when a rewrite is wrong, when a sentence gets no suggestion you expected, or when a feature you need is missing. A sentence rephraser built on fixed rules has honest limits: it trims redundant phrases and simplifies syntax, as the [plain language guidelines](https://www.plainlanguage.gov/guidelines/) recommend, but it will not invent alternatives when no safe change exists."
     },
     {
       "id": "what-to-include",
@@ -47,5 +47,6 @@
       "name": "Sentence Rewriter",
       "url": "https://sentencerewriter.org/"
     }
-  }
+  },
+  "lastUpdated": "2026-12-29"
 }

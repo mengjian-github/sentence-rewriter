@@ -1,5 +1,5 @@
 import "@/app/pages.css";
-import { renderCopy } from "@/components/native/renderCopy";
+import { renderCopy, DocUpdated } from "@/components/native/renderCopy";
 import content from "@/content/terms.json";
 import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -17,11 +17,22 @@ export function TermsPage() {
           <div className="doc-wrap">
             <h1>{content.h1}</h1>
             {content.heroText ? <p>{renderCopy(content.heroText)}</p> : null}
+            <DocUpdated date={(content as { lastUpdated?: string }).lastUpdated} />
           </div>
         </header>
         <div className="doc-band">
-          <div className="doc-wrap">
-            <div className="doc-col terms-col">
+          <div className="doc-wrap doc-layout">
+            <nav className="doc-toc" aria-label="Sections">
+              <p className="doc-toc-title">On this page</p>
+              <ul>
+                {sections.map((s) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`}>{s.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="doc-col">
               {sections.map((s, i) => (
                 <section key={s.id} id={s.id} className="doc-sec" aria-labelledby={`${s.id}-title`}>
                   <h2 id={`${s.id}-title`}>{s.title}</h2>

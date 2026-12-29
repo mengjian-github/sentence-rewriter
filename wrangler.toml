@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_c831d46f-cc6"
 NEXT_PUBLIC_SITE_URL = "https://prj-c831d46f-cc6-sentence-rewrit.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -44,6 +45,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_c831d46f-cc6"
 NEXT_PUBLIC_SITE_URL = "https://prj-c831d46f-cc6-sentence-rewrit.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -69,5 +71,6 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_c831d46f-cc6"
 NEXT_PUBLIC_SITE_URL = "https://prj-c831d46f-cc6-sentence-rewrit.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"

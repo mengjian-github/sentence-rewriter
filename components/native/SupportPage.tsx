@@ -1,5 +1,5 @@
 import "@/app/pages.css";
-import { renderCopy } from "@/components/native/renderCopy";
+import { renderCopy, DocUpdated } from "@/components/native/renderCopy";
 import content from "@/content/support.json";
 import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -18,6 +18,7 @@ export function SupportPage() {
           <div className="doc-wrap">
             <h1>{content.h1}</h1>
             {content.heroText ? <p>{renderCopy(content.heroText)}</p> : null}
+            <DocUpdated date={(content as { lastUpdated?: string }).lastUpdated} />
           </div>
         </header>
         <div className="doc-band">

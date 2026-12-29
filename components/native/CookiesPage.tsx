@@ -4,6 +4,7 @@ import content from "@/content/cookies.json";
 import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { DocBody, type DocSectionData } from "@/components/native/DocBody";
+import { DocUpdated } from "@/components/native/renderCopy";
 
 const sections = content.sections as DocSectionData[];
 
@@ -22,6 +23,7 @@ export function CookiesPage() {
         <div className="doc-band">
           <div className="doc-wrap">
             <div className="doc-col cookies-col">
+              <DocUpdated date={(content as { lastUpdated?: string }).lastUpdated} />
               {sections.map((s) => (
                 <section key={s.id} id={s.id} className="doc-sec" aria-labelledby={`${s.id}-title`}>
                   <h2 id={`${s.id}-title`}>{s.title}</h2>

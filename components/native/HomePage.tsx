@@ -2,7 +2,8 @@ import { HeroTool, Section, Points, Closing, Faq } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { RewriterTool } from "@/components/native/RewriterTool";
-import { renderCopy } from "@/components/native/renderCopy";
+import { rewrite, type Mode } from "@/lib/rewriter";
+import { renderCopy, DocUpdated } from "@/components/native/renderCopy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import home from "@/content/home.json";
 
@@ -17,6 +18,48 @@ type SectionCopy = {
 
 function stripMd(text: string) {
   return text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
+}
+
+const DIFF_SAMPLE = "Due to the fact that we have not received the signed documents, payment will not be processed until such time as they are received by our office.";
+const REGISTERS: { key: Mode; label: string }[] = [
+  { key: "concise", label: "Concise" },
+  { key: "plain", label: "Plain" },
+  { key: "formal", label: "Formal" },
+];
+
+/** The tool's own output for one sentence, rendered at build time: a table visitors can check against the live tool. */
+function HowFigure() {
+  return (
+    <figure className="how-figure">
+      <figcaption>One sentence in, three registers out — the same rewrite every time</figcaption>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Register</th>
+            <th scope="col">Output for the sample sentence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {REGISTERS.map((r) => (
+            <tr key={r.key}>
+              <th scope="row">{r.label}</th>
+              <td>{rewrite(DIFF_SAMPLE, r.key).output.trim()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  );
+}
+
+/** What "protected text" looks like: the tokens the rules leave untouched. */
+function ProtectedFigure() {
+  return (
+    <figure className="how-figure">
+      <img src="/images/protected-anchors.png" alt="A sentence where a name, a quoted price and a date are highlighted as protected text that passes through unchanged." width={1200} height={420} loading="lazy" />
+      <figcaption>Names, quoted text, numbers and dates stay exactly as written.</figcaption>
+    </figure>
+  );
 }
 
 function sectionChildren(s: SectionCopy) {
@@ -62,6 +105,8 @@ export function HomePage() {
             band={index % 3 === 1}
           >
             {sectionChildren(s)}
+            {s.id === "how-it-works-summary" ? <HowFigure /> : null}
+            {s.id === "protected-text" ? <ProtectedFigure /> : null}
           </Section>
         ))}
 
@@ -70,6 +115,8 @@ export function HomePage() {
             <Faq items={faq.map((f) => ({ question: stripMd(f.question), answer: stripMd(f.answer) }))} />
           </Section>
         ) : null}
+
+        <DocUpdated date={(home as { lastUpdated?: string }).lastUpdated} />
 
         <Closing
           id={closing?.id ?? "closing"}

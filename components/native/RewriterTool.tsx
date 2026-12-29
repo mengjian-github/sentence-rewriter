@@ -135,7 +135,16 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
   }
 
   function loadSample() {
-    onChange(SAMPLE);
+    setText(SAMPLE);
+    setHint("");
+    setApplied(new Set());
+    try {
+      const r = runRewrite(SAMPLE, mode);
+      setResult(r);
+      resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    } catch {
+      /* the sample input stays; the visitor can press Rewrite */
+    }
   }
 
   function reset() {

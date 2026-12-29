@@ -23,6 +23,9 @@
 }
 .rw-hint { margin: 0; font-size: 14px; color: var(--muted); }
 
+/* The not-ready primary reads as the one action, not a full-width banner. */
+.rw-root .rw-notready { inline-size: auto; align-self: flex-start; min-inline-size: 220px; }
+
 /* The register picker and the two quiet side actions share one row. */
 .rw-row {
   display: flex;
@@ -181,3 +184,6 @@
   color: var(--text);
 }
 .rw-steps li span { color: var(--muted); }
+/* The worked-example steps also render on the hero's plum stage: light ink there. */
+.ss-hero .rw-steps li strong { color: #F3F0EA; }
+.ss-hero .rw-steps li span { color: #E9DCE6; }

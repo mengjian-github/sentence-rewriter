@@ -20,3 +20,19 @@ export function renderCopy(text: string): ReactNode {
   if (last < text.length) parts.push(text.slice(last));
   return parts.length === 1 && typeof parts[0] === "string" ? parts[0] : parts;
 }
+
+/** A visible "Last updated" marker bound to a real date in the page's content file. */
+export function DocUpdated({ date }: { date?: string }) {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const label = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return (
+    <p className="doc-updated">
+      Last updated: <time dateTime={date}>{label}</time>
+    </p>
+  );
+}

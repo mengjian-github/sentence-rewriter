@@ -6,728 +6,280 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Sentence Rewriter — Free, Private, In Your Browser",
-    "description": "Rewrite a sentence into concise, plain or formal wording right in your browser. No sign-up, nothing uploaded — every change is shown word by word and reversible.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Sentence Rewriter",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f2caaa6e5e59f61b8736ee202d6f8f604313d892ca0ad7366d5864935170d171",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:ea225efbc30ca763e87e2f38acfe7cc248ef13146cdfe01096401f4d6a7c39bd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Sentence Rewriter",
-    "description": "Sentence Rewriter runs entirely in your browser. Your text is never uploaded, stored or shared. Here is exactly what does and does not happen.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f1638158928981106efed08d952918177aa5672799b966132efb9ed3cb81b307",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:62a6b39eb3bf594c1024611112feda82ff47884b5a38b57e16cb6604635feb71",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — Sentence Rewriter",
-    "description": "Plain terms for using Sentence Rewriter: the tool is free, needs no account, and your text stays on your own device. Read the full terms here.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "fcb3a2957c1d51624da25062a8d57d79244c8d177ae73946337f9fc411c4d1bc",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a56ce4835e4564bdee501149ddaba0c9e8e351ad75b8cc8de9a7ead0ccb31d36",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/support/",
-    "contentKey": "support",
-    "title": "Support — Sentence Rewriter",
-    "description": "Help with the sentence rephraser: a rewrite that changed your meaning, a missing feature, or an export problem — here is what to send us.",
-    "index": true,
-    "canonical": "/support/",
-    "navLabel": "Support",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/support/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8aebec9e9ad5c46d8a7804bd426fb9c85be9d226c6086b327a4f96caf6008645",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ee80500d36e6d48efc95b6f19f166d762cc96bcd1535f464988553a11ccbfe27",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Sentence Rewriter",
-    "description": "Write to Sentence Rewriter about a wrong rewrite, a missing feature, or a privacy request. Use the message form on this page.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact Sentence Rewriter",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e90ef7a747354946e0bb2695d85dbb535e2c97e8d9ea596cbc1965d8cfba6c46",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b6cc912d1685a6ebe695015fad974e93e5a96d5830db3c4836e0372d7dac72a4",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies — Sentence Rewriter",
-    "description": "This site sets no tracking or advertising cookies. Learn what a visit to Sentence Rewriter stores and what it does not.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies — Sentence Rewriter",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f65a4ef44eec059d43662a675664b63666fc38c6f4257e3692c3b32d1cb2dd51",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:aaacdbf2877006eef52b86f5db13ddae8d881a75ca45c8251ab4019526affa0f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Sentence Rewriter — Free, Private, In Your Browser",
+      "description": "Rewrite a sentence into concise, plain or formal wording right in your browser. No sign-up, nothing uploaded — every change is shown word by word and reversible.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Sentence Rewriter",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f2caaa6e5e59f61b8736ee202d6f8f604313d892ca0ad7366d5864935170d171",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:ea225efbc30ca763e87e2f38acfe7cc248ef13146cdfe01096401f4d6a7c39bd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Sentence Rewriter",
+      "description": "Sentence Rewriter runs entirely in your browser. Your text is never uploaded, stored or shared. Here is exactly what does and does not happen.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f1638158928981106efed08d952918177aa5672799b966132efb9ed3cb81b307",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:62a6b39eb3bf594c1024611112feda82ff47884b5a38b57e16cb6604635feb71",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Sentence Rewriter",
+      "description": "Plain terms for using Sentence Rewriter: the tool is free, needs no account, and your text stays on your own device. Read the full terms here.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fcb3a2957c1d51624da25062a8d57d79244c8d177ae73946337f9fc411c4d1bc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a56ce4835e4564bdee501149ddaba0c9e8e351ad75b8cc8de9a7ead0ccb31d36",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/support/",
+      "contentKey": "support",
+      "title": "Support — Sentence Rewriter",
+      "description": "Help with the sentence rephraser: a rewrite that changed your meaning, a missing feature, or an export problem — here is what to send us.",
+      "index": true,
+      "canonical": "/support/",
+      "navLabel": "Support",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/support/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8aebec9e9ad5c46d8a7804bd426fb9c85be9d226c6086b327a4f96caf6008645",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ee80500d36e6d48efc95b6f19f166d762cc96bcd1535f464988553a11ccbfe27",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Sentence Rewriter",
+      "description": "Write to Sentence Rewriter about a wrong rewrite, a missing feature, or a privacy request. Use the message form on this page.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact Sentence Rewriter",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e90ef7a747354946e0bb2695d85dbb535e2c97e8d9ea596cbc1965d8cfba6c46",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b6cc912d1685a6ebe695015fad974e93e5a96d5830db3c4836e0372d7dac72a4",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Sentence Rewriter",
+      "description": "This site sets no tracking or advertising cookies. Learn what a visit to Sentence Rewriter stores and what it does not.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies — Sentence Rewriter",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f65a4ef44eec059d43662a675664b63666fc38c6f4257e3692c3b32d1cb2dd51",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:aaacdbf2877006eef52b86f5db13ddae8d881a75ca45c8251ab4019526affa0f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "Rewriter",
-    "href": "/"
-  },
-  {
-    "label": "Support",
-    "href": "/support/"
-  }
-],
+    {
+      "label": "Rewriter",
+      "href": "/"
+    },
+    {
+      "label": "Support",
+      "href": "/support/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f3f0ea",
-  "surface": "#ffffff",
-  "text": "#211a24",
-  "accent": "#5b214b",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "Continuous brand-colour stage under the header holding H1, o",
-  "navigationModel": "Conventional compact header: mark and wordmark left, three t",
-  "heroComposition": "Deep plum field (#451A3C) unbroken from header to bench foot",
-  "radiusFamily": "Workbench and closing band 16px, cards and figure 12px, inpu",
-  "buttonGeometry": "One filled primary action: 50px min-height solid #5B214B wit",
-  "surfaceTreatment": "Flat tonal steps only: deep plum stage #451A3C - white workb",
-  "backgroundTexture": "None — pure flat colour fields. The single repeated graphic",
-  "dataDisplay": "Word-level diff uses strike-through soft berry chips for rem",
-  "iconLanguage": "Functional icons only (copy, download, undo, reset) on a 20p",
-  "sectionSequence": [
-    "tool-stage-h1-working-bench-status-strip",
-    "how-it-works-summary-short-answer-under-the-bench",
-    "modes-beside-worked-examples-proof-table",
-    "protected-text-definition-rows-with-anchor-bracket-figure",
-    "when-to-use-beside-honest-limitations-band",
-    "troubleshooting-beside-before-you-send-checks",
-    "who-it-is-for-audiences",
-    "closing-action-back-to-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "Word-diff changes settle with a 180ms opacity and 4px rise w",
-    "Per-suggestion apply/revert crossfades only the affected phr",
-    "Segmented register selection switches its solid plum fill ov"
-  ],
-  "typeScale": 1.25,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f3f0ea",
     "surface": "#ffffff",
     "text": "#211a24",
     "accent": "#5b214b",
-    "secondary": "#e7e0ec",
-    "gradient": {
-      "angle": 180,
-      "from": "#e1d7d7",
-      "to": "#c5b2ba"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "Continuous brand-colour stage under the header holding H1, o",
+    "navigationModel": "Conventional compact header: mark and wordmark left, three t",
+    "heroComposition": "Deep plum field (#451A3C) unbroken from header to bench foot",
+    "radiusFamily": "Workbench and closing band 16px, cards and figure 12px, inpu",
+    "buttonGeometry": "One filled primary action: 50px min-height solid #5B214B wit",
+    "surfaceTreatment": "Flat tonal steps only: deep plum stage #451A3C - white workb",
+    "backgroundTexture": "None — pure flat colour fields. The single repeated graphic",
+    "dataDisplay": "Word-level diff uses strike-through soft berry chips for rem",
+    "iconLanguage": "Functional icons only (copy, download, undo, reset) on a 20p",
+    "sectionSequence": [
+      "tool-stage-h1-working-bench-status-strip",
+      "how-it-works-summary-short-answer-under-the-bench",
+      "modes-beside-worked-examples-proof-table",
+      "protected-text-definition-rows-with-anchor-bracket-figure",
+      "when-to-use-beside-honest-limitations-band",
+      "troubleshooting-beside-before-you-send-checks",
+      "who-it-is-for-audiences",
+      "closing-action-back-to-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Word-diff changes settle with a 180ms opacity and 4px rise w",
+      "Per-suggestion apply/revert crossfades only the affected phr",
+      "Segmented register selection switches its solid plum fill ov"
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f3f0ea",
+      "surface": "#ffffff",
+      "text": "#211a24",
+      "accent": "#5b214b",
+      "secondary": "#e7e0ec",
+      "gradient": {
+        "angle": 180,
+        "from": "#e1d7d7",
+        "to": "#c5b2ba"
+      },
+      "font": "'Public Sans', system-ui, sans-serif",
+      "headingFont": "'Source Serif 4', Georgia, serif"
     },
-    "font": "'Public Sans', system-ui, sans-serif",
-    "headingFont": "'Source Serif 4', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "One compact Source Serif 4 warm-white H1 line on the deep pl",
-    "cards": "Unframed heading-above-paragraph rows with Source Serif 4 20",
-    "steps": "Plain body-size numerals in #5B214B (never zero-padded), hea",
-    "table": "One 2px ink rule under the header, alternating #F3F0EA rows",
-    "actions": "Deep plum closing band (#451A3C) with one underlined warm-wh",
-    "statusStrip": "One live role=status line flush with the bench bottom on war"
-  },
-  "aestheticDirection": "plum copy desk",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "One compact Source Serif 4 warm-white H1 line on the deep pl",
+      "cards": "Unframed heading-above-paragraph rows with Source Serif 4 20",
+      "steps": "Plain body-size numerals in #5B214B (never zero-padded), hea",
+      "table": "One 2px ink rule under the header, alternating #F3F0EA rows",
+      "actions": "Deep plum closing band (#451A3C) with one underlined warm-wh",
+      "statusStrip": "One live role=status line flush with the bench bottom on war"
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.5,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Rewrite the sentence, keep the facts.",
-    "lede": "Free browser-local sentence rewriting in concise, plain or formal registers, with word-by-word reasons and nothing uploaded."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "Conventional header on the unbroken deep plum field: anchor-"
+    "aestheticDirection": "plum copy desk",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "group",
-        "variant": "Unbroken deep plum stage (#451A3C) running from under the he",
-        "label": "Hero rewrite stage",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "One compact Source Serif 4 warm-white H1 naming the tool onc",
-            "source": "tool",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "One generous bounded white rewrite bench across the full con",
-            "source": "tool",
-            "emphasis": "lead",
-            "collapse": "stack",
-            "capability": "sentence-rewriter"
-          },
-          {
-            "type": "statusStrip",
-            "variant": "Live role=status sentence flush with the bench bottom edge o",
-            "source": "tool"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "Short answer and plain summary set directly beneath the benc",
-        "source": "how-it-works-summary"
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "group",
-            "span": 4,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "variant": "Three register definitions set as an editorial intro block w",
-                "source": "modes"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 8,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "table",
-                "variant": "Worked examples comparison table: Original, Rewritten and Wh",
-                "source": "examples",
-                "collapse": "stack",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "Six unframed definition rows (Names, Negation, Modal strengt",
-                "source": "protected-text"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "media",
-                "variant": "Column-width editorial code-original illustration of fixed a",
-                "source": "protected-text"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "Unframed heading-above-paragraph rows on warm stone explaini",
-                "source": "when-to-use"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "Honest boundary rows set together on one deeper lilac-stone",
-                "source": "limitations"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "Symptom-and-fix rows where each heading names the visitor's",
-                "source": "troubleshooting"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "Four pre-send checks with plain body-size numerals in deep p",
-                "source": "before-you-send"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "Three short audience paragraphs set on a clean multi-column",
-        "source": "who-it-is-for"
-      },
-      {
-        "type": "actions",
-        "variant": "Deep plum closing band (#451A3C) across the content width ca",
-        "source": "closing",
-        "label": "Rewrite a sentence"
-      },
-      {
-        "type": "footer",
-        "variant": "Deep plum footer continuing the closing band or separated by"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.5,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "Same deep plum header and grouped links as home; current lin"
-        },
-        {
-          "type": "prose",
-          "variant": "Document opening band on warm stone: H1 Privacy Policy with",
-          "source": "summary",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "variant": "Readable 80ch section with Source Serif 4 H2, generous parag",
-          "source": "how-it-works"
-        },
-        {
-          "type": "row",
-          "collapse": "stack",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-we-collect"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "Cloudflare hosting note set on one flat warm-stone tone step",
-                  "source": "server-logs"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "Closing policy note with the underlined contact form link an",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Rewrite the sentence, keep the facts.",
+      "lede": "Free browser-local sentence rewriting in concise, plain or formal registers, with word-by-word reasons and nothing uploaded."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "variant": "Document opening on warm stone: H1 Terms of Use with Back to",
-          "source": "using-the-site",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "your-text"
-        },
-        {
-          "type": "row",
-          "collapse": "stack",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "no-warranty"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "liability"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "Closing note carrying the contact form link; spacing separat",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/support/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "variant": "Opening names Support in H1, presents the frozen Write to us",
-          "source": "what-to-write-about",
-          "emphasis": "lead"
-        },
-        {
-          "type": "actions",
-          "variant": "Primary plum button link to /contact/ (Write to us) paired w",
-          "label": "Write to us"
-        },
-        {
-          "type": "row",
-          "collapse": "stack",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "What to include set as unframed checklist rows (original sen",
-                  "source": "what-to-include"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "Self-help checks on a flat lilac-stone tone step with plain",
-                  "source": "self-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "Scope boundary paragraph in warm-stone text with any policy",
-          "source": "not-support"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "variant": "Page opening: H1 Contact Sentence Rewriter with the write-to",
-          "label": "Working message form and opening promise",
-          "children": [
-            {
-              "type": "prose",
-              "source": "write-to-us"
-            },
-            {
-              "type": "actions",
-              "variant": "Visual anchor for the single filled primary form submit acti",
-              "label": "Send message"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "collapse": "stack",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-to-include"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-we-cannot-do"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "variant": "H1 Cookies followed by the no-tracking statement set at lead",
-          "source": "no-tracking",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "collapse": "stack",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "local-only"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "third-parties"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -905,313 +457,784 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "Same deep plum header and grouped links as home; current lin"
+          },
+          {
+            "type": "prose",
+            "variant": "Document opening band on warm stone: H1 Privacy Policy with",
+            "source": "summary",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "Readable 80ch section with Source Serif 4 H2, generous parag",
+            "source": "how-it-works"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-collect"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "Cloudflare hosting note set on one flat warm-stone tone step",
+                    "source": "server-logs"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "Closing policy note with the underlined contact form link an",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "Document opening on warm stone: H1 Terms of Use with Back to",
+            "source": "using-the-site",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "your-text"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "no-warranty"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "liability"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "Closing note carrying the contact form link; spacing separat",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/support/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "Opening names Support in H1, presents the frozen Write to us",
+            "source": "what-to-write-about",
+            "emphasis": "lead"
+          },
+          {
+            "type": "actions",
+            "variant": "Primary plum button link to /contact/ (Write to us) paired w",
+            "label": "Write to us"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "What to include set as unframed checklist rows (original sen",
+                    "source": "what-to-include"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Self-help checks on a flat lilac-stone tone step with plain",
+                    "source": "self-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "Scope boundary paragraph in warm-stone text with any policy",
+            "source": "not-support"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "Page opening: H1 Contact Sentence Rewriter with the write-to",
+            "label": "Working message form and opening promise",
+            "children": [
+              {
+                "type": "prose",
+                "source": "write-to-us"
+              },
+              {
+                "type": "actions",
+                "variant": "Visual anchor for the single filled primary form submit acti",
+                "label": "Send message"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-include"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-do"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "H1 Cookies followed by the no-tracking statement set at lead",
+            "source": "no-tracking",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "local-only"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "third-parties"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "Conventional header on the unbroken deep plum field: anchor-"
+          },
+          {
+            "type": "group",
+            "variant": "Unbroken deep plum stage (#451A3C) running from under the he",
+            "label": "Hero rewrite stage",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "One compact Source Serif 4 warm-white H1 naming the tool onc",
+                "source": "tool",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "One generous bounded white rewrite bench across the full con",
+                "source": "tool",
+                "emphasis": "lead",
+                "collapse": "stack",
+                "capability": "sentence-rewriter"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "Live role=status sentence flush with the bench bottom edge o",
+                "source": "tool"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "Short answer and plain summary set directly beneath the benc",
+            "source": "how-it-works-summary"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "Three register definitions set as an editorial intro block w",
+                    "source": "modes"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "Worked examples comparison table: Original, Rewritten and Wh",
+                    "source": "examples",
+                    "collapse": "stack",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Six unframed definition rows (Names, Negation, Modal strengt",
+                    "source": "protected-text"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "Column-width editorial code-original illustration of fixed a",
+                    "source": "protected-text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Unframed heading-above-paragraph rows on warm stone explaini",
+                    "source": "when-to-use"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Honest boundary rows set together on one deeper lilac-stone",
+                    "source": "limitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Symptom-and-fix rows where each heading names the visitor's",
+                    "source": "troubleshooting"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "Four pre-send checks with plain body-size numerals in deep p",
+                    "source": "before-you-send"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "Three short audience paragraphs set on a clean multi-column",
+            "source": "who-it-is-for"
+          },
+          {
+            "type": "actions",
+            "variant": "Deep plum closing band (#451A3C) across the content width ca",
+            "source": "closing",
+            "label": "Rewrite a sentence"
+          },
+          {
+            "type": "footer",
+            "variant": "Deep plum footer continuing the closing band or separated by"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "sentence-rewriter",
-    "title": "Sentence Rewriter",
-    "jtbd": "Rewrite one plain-text English sentence locally in the browser using deterministic phrase and syntax rules for the selected register (concise, plain or formal), returning up to three register-labelled alternatives with word-level additions/",
-    "inputs": [
-      {
-        "id": "sentence",
-        "kind": "text",
-        "label": "Your sentence",
-        "placeholder": "Paste or type one English sentence",
-        "required": true,
-        "multiline": true,
-        "typical": {
+    {
+      "id": "sentence-rewriter",
+      "title": "Sentence Rewriter",
+      "jtbd": "Rewrite one plain-text English sentence locally in the browser using deterministic phrase and syntax rules for the selected register (concise, plain or formal), returning up to three register-labelled alternatives with word-level additions/",
+      "inputs": [
+        {
+          "id": "sentence",
           "kind": "text",
-          "profile": "One English sentence of 5 to 60 words that the visitor is about to send or submit; may contain names, prices, negations, modals, quotes, URLs or citations.",
-          "content": "Due to the fact that Maya cannot attend, we will postpone the call until May 12."
+          "label": "Your sentence",
+          "placeholder": "Paste or type one English sentence",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "One English sentence of 5 to 60 words that the visitor is about to send or submit; may contain names, prices, negations, modals, quotes, URLs or citations.",
+            "content": "Due to the fact that Maya cannot attend, we will postpone the call until May 12."
+          }
+        },
+        {
+          "id": "mode",
+          "kind": "select",
+          "label": "Register",
+          "options": [
+            {
+              "value": "concise",
+              "label": "Concise"
+            },
+            {
+              "value": "plain",
+              "label": "Plain"
+            },
+            {
+              "value": "formal",
+              "label": "Formal"
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "kind": "select",
+          "label": "Bench action",
+          "options": [
+            {
+              "value": "rewrite",
+              "label": "Rewrite sentence"
+            },
+            {
+              "value": "sample",
+              "label": "Try a sample"
+            },
+            {
+              "value": "reset",
+              "label": "Reset"
+            }
+          ]
         }
+      ],
+      "output": {
+        "label": "Rewritten alternatives, word-level diff and active text",
+        "description": "Shows the selected register's alternative as the lead result with the changed words highlighted and each protected token marked as unchanged, lists the other two register alternatives (or states plain"
       },
-      {
-        "id": "mode",
-        "kind": "select",
-        "label": "Register",
-        "options": [
-          {
-            "value": "concise",
-            "label": "Concise"
+      "acceptance": [
+        {
+          "id": "maya-concise-opening",
+          "given": {
+            "sentence": "Due to the fact that Maya cannot attend, we will postpone the call until May 12.",
+            "mode": "concise"
           },
-          {
-            "value": "plain",
-            "label": "Plain"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Because Maya cannot attend, we will postpone the call until May 12."
+            },
+            {
+              "kind": "contains",
+              "value": "Maya"
+            },
+            {
+              "kind": "contains",
+              "value": "cannot"
+            },
+            {
+              "kind": "contains",
+              "value": "May 12"
+            }
+          ]
+        },
+        {
+          "id": "price-and-modal-preserved",
+          "given": {
+            "sentence": "The workshop costs $25.50 and it might be moved to June.",
+            "mode": "concise"
           },
-          {
-            "value": "formal",
-            "label": "Formal"
-          }
-        ]
-      },
-      {
-        "id": "action",
-        "kind": "select",
-        "label": "Bench action",
-        "options": [
-          {
-            "value": "rewrite",
-            "label": "Rewrite sentence"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$25.50"
+            },
+            {
+              "kind": "contains",
+              "value": "might"
+            },
+            {
+              "kind": "contains",
+              "value": "June"
+            }
+          ]
+        },
+        {
+          "id": "formal-register-request",
+          "given": {
+            "sentence": "I want to ask for an extension on the report.",
+            "mode": "formal"
           },
-          {
-            "value": "sample",
-            "label": "Try a sample"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "I would like to ask for an extension on the report."
+            }
+          ]
+        },
+        {
+          "id": "plain-register-boilerplate",
+          "given": {
+            "sentence": "We are in receipt of your payment.",
+            "mode": "plain"
           },
-          {
-            "value": "reset",
-            "label": "Reset"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "We received your payment."
+            }
+          ]
+        },
+        {
+          "id": "quoted-phrase-and-negation-untou",
+          "given": {
+            "sentence": "The memo said \"not before Friday\" and I might attend.",
+            "mode": "concise"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "\"not before Friday\""
+            },
+            {
+              "kind": "contains",
+              "value": "might"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "All rewriting, diffing and TXT export run in the visitor's browser tab with deterministic local rules and zero network requests; pasted text is never transmitted, logged to a server, stored or session"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "text-transform"
     ],
-    "output": {
-      "label": "Rewritten alternatives, word-level diff and active text",
-      "description": "Shows the selected register's alternative as the lead result with the changed words highlighted and each protected token marked as unchanged, lists the other two register alternatives (or states plain"
-    },
-    "acceptance": [
-      {
-        "id": "maya-concise-opening",
-        "given": {
-          "sentence": "Due to the fact that Maya cannot attend, we will postpone the call until May 12.",
-          "mode": "concise"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Because Maya cannot attend, we will postpone the call until May 12."
-          },
-          {
-            "kind": "contains",
-            "value": "Maya"
-          },
-          {
-            "kind": "contains",
-            "value": "cannot"
-          },
-          {
-            "kind": "contains",
-            "value": "May 12"
-          }
-        ]
-      },
-      {
-        "id": "price-and-modal-preserved",
-        "given": {
-          "sentence": "The workshop costs $25.50 and it might be moved to June.",
-          "mode": "concise"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$25.50"
-          },
-          {
-            "kind": "contains",
-            "value": "might"
-          },
-          {
-            "kind": "contains",
-            "value": "June"
-          }
-        ]
-      },
-      {
-        "id": "formal-register-request",
-        "given": {
-          "sentence": "I want to ask for an extension on the report.",
-          "mode": "formal"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "I would like to ask for an extension on the report."
-          }
-        ]
-      },
-      {
-        "id": "plain-register-boilerplate",
-        "given": {
-          "sentence": "We are in receipt of your payment.",
-          "mode": "plain"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "We received your payment."
-          }
-        ]
-      },
-      {
-        "id": "quoted-phrase-and-negation-untou",
-        "given": {
-          "sentence": "The memo said \"not before Friday\" and I might attend.",
-          "mode": "concise"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "\"not before Friday\""
-          },
-          {
-            "kind": "contains",
-            "value": "might"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "All rewriting, diffing and TXT export run in the visitor's browser tab with deterministic local rules and zero network requests; pasted text is never transmitted, logged to a server, stored or session"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "1cb8f0cc3dde0cb754450b929d9dc35bba2a4df7818aabb46426423a39885712",
   "assetPlan": [
-  {
-    "path": "/images/entities/ex-maya-postpone.svg",
-    "subject": "Due to the fact that Maya cannot attend, we will postpone the call until May 12.",
-    "purpose": "",
-    "alt": "Due to the fact that Maya cannot attend, we will postpone the call until May 12.",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ex-maya-postpone",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ex-unable-offer.svg",
-    "subject": "We are unable to accept the offer at this point in time.",
-    "purpose": "",
-    "alt": "We are unable to accept the offer at this point in time.",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ex-unable-offer",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ex-workshop-price.svg",
-    "subject": "The workshop costs $25.50 and it might be moved to June.",
-    "purpose": "",
-    "alt": "The workshop costs $25.50 and it might be moved to June.",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ex-workshop-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ex-quote-memo.svg",
-    "subject": "The memo said \"submit by noon\" and half the team missed it.",
-    "purpose": "",
-    "alt": "The memo said \"submit by noon\" and half the team missed it.",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ex-quote-memo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ex-formal-extension.svg",
-    "subject": "I want to ask for an extension on the report.",
-    "purpose": "",
-    "alt": "I want to ask for an extension on the report.",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ex-formal-extension",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/ex-maya-postpone.svg",
+      "subject": "Due to the fact that Maya cannot attend, we will postpone the call until May 12.",
+      "purpose": "",
+      "alt": "Due to the fact that Maya cannot attend, we will postpone the call until May 12.",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ex-maya-postpone",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ex-unable-offer.svg",
+      "subject": "We are unable to accept the offer at this point in time.",
+      "purpose": "",
+      "alt": "We are unable to accept the offer at this point in time.",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ex-unable-offer",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ex-workshop-price.svg",
+      "subject": "The workshop costs $25.50 and it might be moved to June.",
+      "purpose": "",
+      "alt": "The workshop costs $25.50 and it might be moved to June.",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ex-workshop-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ex-quote-memo.svg",
+      "subject": "The memo said \"submit by noon\" and half the team missed it.",
+      "purpose": "",
+      "alt": "The memo said \"submit by noon\" and half the team missed it.",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ex-quote-memo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ex-formal-extension.svg",
+      "subject": "I want to ask for an extension on the report.",
+      "purpose": "",
+      "alt": "I want to ask for an extension on the report.",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ex-formal-extension",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F3F0EA;--surface:#FFFFFF;--surface-alt:#E7E0EC;--text:#211A24;--accent:#5B214B;--on-accent:#FFFFFF;--brand-stage:#451A3C;--line:#6E6275;--ink:#211A24;--muted:#5E5364;--error:#8F1D2C;--radius:14px;--radius-control:10px;--font-heading:'Source Serif 4',Georgia,serif;--font-body:'Public Sans',system-ui,sans-serif}html,body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}h1,h2,h3{font-family:var(--font-heading);font-weight:600;letter-spacing:-0.012em;text-wrap:balance}p{line-height:1.6;text-wrap:pretty}a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}a:hover{color:#3F1435;text-decoration-thickness:2px}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.ss-header{background:var(--brand-stage);color:#F3F0EA}.ss-header a{color:#F3F0EA;text-decoration:none}.ss-header a:hover{text-decoration:underline;text-underline-offset:5px}.ss-header a:focus-visible{outline-color:#F3F0EA}.ss-hero{background:var(--brand-stage);color:#F3F0EA}.ss-hero h1{color:#F3F0EA;font-size:clamp(26px,3vw,34px)}.ss-hero-intro{color:#F3F0EA}.ss-hero-intro a{color:#F3F0EA}.ss-hero-intro a:hover{color:#FFFFFF}.ss-tool{background:var(--surface);color:var(--text);border:2px solid var(--ink);border-radius:16px;box-shadow:none}.ss-tool :focus-visible{outline-color:var(--accent)}.ss-field input,.ss-field textarea,input[type=text],input[type=email],textarea{background:#FFFFFF;color:var(--text);border:2px solid #6E6275;border-radius:10px;font-family:var(--font-body);font-size:16px;line-height:1.5;padding:12px 14px;box-sizing:border-box}input::placeholder,textarea::placeholder{color:#5E5364}input:hover,textarea:hover{border-color:#5B214B}input:focus-visible,textarea:focus-visible{outline:3px solid #5B214B;outline-offset:2px;border-color:#5B214B}input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#8F1D2C}input:disabled,textarea:disabled{background:#EAE5DE;color:#5E5364;border-color:#B9AEBF}select{appearance:none;background:#FFFFFF;color:var(--text);border:2px solid #6E6275;border-radius:10px;min-height:48px;font-family:var(--font-body);font-size:16px;padding:0 40px 0 12px}select:hover{border-color:#5B214B}select:focus-visible{outline:3px solid #5B214B;outline-offset:2px}button.ss-primary,.ss-primary,.primary-action{background:#5B214B;color:#FFFFFF;border:2px solid #5B214B;border-radius:10px;min-height:50px;font-family:var(--font-body);font-weight:600;font-size:16px;box-shadow:none;transition:background-color 160ms ease,border-color 160ms ease,transform 120ms ease}button.ss-primary:hover,.ss-primary:hover,.primary-action:hover{background:#471738;border-color:#471738;color:#FFFFFF}button.ss-primary:active,.ss-primary:active,.primary-action:active{background:#341029;border-color:#341029;transform:translateY(1px)}button.ss-primary:focus-visible,.ss-primary:focus-visible{outline:3px solid #2A0C21;outline-offset:3px}button.ss-primary[aria-disabled=true],.ss-primary[aria-disabled=true]{background:#7C5874;border-color:#7C5874;color:#FFFFFF}button.ss-primary:disabled{opacity:0.6;cursor:not-allowed}button.ss-secondary,.ss-secondary{background:#FFFFFF;color:#211A24;border:2px solid #5B214B;border-radius:10px;min-height:50px;font-family:var(--font-body);font-weight:600;box-shadow:none}button.ss-secondary:hover,.ss-secondary:hover{background:#E7E0EC;border-color:#451A3C}button.ss-secondary:active{background:#D6C8DC}button.ss-secondary:disabled{border-color:#CFC6D2;color:#5E5364;background:#F3F0EA;cursor:not-allowed}.quiet-action,.ss-tool a:not(.ss-primary){color:#5B214B;text-decoration:underline;text-underline-offset:3px}.segmented{display:inline-flex;background:#F3F0EA;border:2px solid #6E6275;border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}.segmented button{min-height:44px;border:2px solid transparent;border-radius:7px;background:transparent;color:#211A24;font-weight:600;font-size:15px;padding:4px 14px;cursor:pointer}.segmented button:hover{background:#E7E0EC}.segmented button[aria-pressed=true]{background:#5B214B;color:#FFFFFF;border-color:#5B214B}.segmented button:focus-visible{outline:3px solid #5B214B;outline-offset:2px}.protected-chip,.protected-token{display:inline-block;background:#F3F0EA;color:#211A24;border-left:4px solid #5B214B;border-radius:4px;padding:1px 6px;font-weight:600}.diff-del{background:#F7E4EB;color:#7C1F43;text-decoration:line-through;border-radius:4px;padding:0 3px}.diff-ins{background:#E7E0EC;color:#3D1434;border-bottom:3px solid #5B214B;font-weight:600;border-radius:4px;padding:0 3px}.status-strip,[role=status]{font-variant-numeric:tabular-nums}.closing-band,.closing{background:#451A3C;color:#F3F0EA;border-radius:16px}.closing a,.closing-band a{color:#F3F0EA;font-weight:600;text-decoration:underline;text-underline-offset:4px}.closing a:hover,.closing-band a:hover{color:#FFFFFF;text-decoration-thickness:2px}footer,footer.ss-footer{background:#2F0F27;color:#F3F0EA}footer a{color:#F3F0EA}table{border-collapse:collapse;width:100%;background:#FFFFFF}thead th{font-family:var(--font-heading);font-size:18px;font-weight:600;border-bottom:2px solid #211A24;text-align:left;padding:12px}tbody td{padding:12px;border:0;text-align:left;vertical-align:top}tbody tr:nth-child(even){background:#F3F0EA}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "sentence-rewriter"
+    "executableCapabilityIds": [
+      "sentence-rewriter"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Sentence Rewriter",
-        "href": "/"
-      },
-      {
-        "label": "Support",
-        "href": "/support/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Sentence Rewriter",
+          "href": "/"
+        },
+        {
+          "label": "Support",
+          "href": "/support/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent tool run by its owner. Rewrites are rule-based suggestions — check the final wording before you send it. Nothing you paste is uploaded or stored.",
+  "analyticsTags": {
+    "ga4": "G-39QJ0FRC1Y",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "sentencerewriter.org"
+    }
   }
-],
-  "footerNote": "An independent tool run by its owner. Rewrites are rule-based suggestions — check the final wording before you send it. Nothing you paste is uploaded or stored."
 }

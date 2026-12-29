@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { DocBody, type DocSectionData } from "@/components/native/DocBody";
 import { ContactForm } from "@/components/native/ContactForm";
+import { DocUpdated } from "@/components/native/renderCopy";
 
 const sections = content.sections as DocSectionData[];
 const faq = ((content as { faq?: unknown }).faq ?? []) as { question: string; answer: string }[];
@@ -23,11 +24,12 @@ export function ContactPage() {
         </header>
         <div className="doc-band">
           <div className="doc-wrap">
+            <DocUpdated date={(content as { lastUpdated?: string }).lastUpdated} />
             <div className="contact-grid">
               <div className="contact-card">
                 <h2>Send a message</h2>
                 <p>Tell us what happened, the sentence you were rewriting, and what you expected instead.</p>
-                <ContactForm />
+                <ContactForm formTitle="Your message" />
               </div>
               <div className="contact-side">
                 {sections.map((s) => (
