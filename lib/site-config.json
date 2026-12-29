@@ -1230,6 +1230,8 @@
     }
   ],
   "footerNote": "An independent tool run by its owner. Rewrites are rule-based suggestions — check the final wording before you send it. Nothing you paste is uploaded or stored.",
+  "contactEmail": "hello@sentencerewriter.org",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-39QJ0FRC1Y",
     "plausible": {
