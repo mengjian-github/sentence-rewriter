@@ -288,7 +288,7 @@
     },
     {
       "question": "How is this different from AI-based sentence rewriters?",
-      "answer": "Popular tools such as [WordCount's sentence rewriter](https://wordcount.com/sentence-rewriter/) (as of 15 Jul 2026) send your text to a server, where an AI model produces the rewrite. Here the rewrite rules are deterministic and run locally, so every change is checkable in the word-level diff and the tool never invents a rewording it cannot justify."
+      "answer": "Popular tools such as [WordCount's sentence rewriter](https://wordcount.com/sentence-rewriter/) (as of 15 Jul 2026) send your text to a server, where an AI model produces the rewrite. This sentence rewriter runs in your browser and nothing is uploaded: the rewrite rules are deterministic, so every change is checkable in the word-level diff and the tool never invents a rewording it cannot justify."
     },
     {
       "question": "How does the site stay free, and what about ads?",

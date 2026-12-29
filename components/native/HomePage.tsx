@@ -5,6 +5,7 @@ import { RewriterTool } from "@/components/native/RewriterTool";
 import { rewrite, type Mode } from "@/lib/rewriter";
 import { renderCopy, DocUpdated } from "@/components/native/renderCopy";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { imageDerivatives } from "@/lib/images";
 import home from "@/content/home.json";
 
 type SectionCopy = {
@@ -29,6 +30,7 @@ const REGISTERS: { key: Mode; label: string }[] = [
 
 /** The tool's own output for one sentence, rendered at build time: a table visitors can check against the live tool. */
 function HowFigure() {
+  const spans = [...new Set(REGISTERS.flatMap((r) => rewrite(DIFF_SAMPLE, r.key).protectedSpans))];
   return (
     <figure className="how-figure">
       <figcaption>One sentence in, three registers out — the same rewrite every time</figcaption>
@@ -48,16 +50,47 @@ function HowFigure() {
           ))}
         </tbody>
       </table>
+      {spans.length ? (
+        <div className="how-figure-protected">
+          <p className="how-figure-label">Kept as written in every register:</p>
+          <div className="rw-chips">
+            {spans.map((span, i) => (
+              <code key={i} className="rw-chip">{span}</code>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </figure>
   );
 }
 
-const DEPTH_IDS = new Set(["protected-text", "modes", "limitations", "troubleshooting", "before-you-send", "who-it-is-for"]);
+/** The planned protected-anchors figure, rendered with its responsive variants. */
+function AnchorsFigure() {
+  const d = imageDerivatives("/images/protected-anchors.png");
+  return (
+    <figure className="how-figure">
+      <picture>
+        {(d?.sources ?? []).map((src) => (
+          <source key={src.type} type={src.type} srcSet={src.srcSet} />
+        ))}
+        <img
+          src="/images/protected-anchors.png"
+          width={d?.width ?? 1200}
+          height={d?.height ?? 420}
+          alt="A sentence with names, dates, numbers and quoted text highlighted — the parts the rewriter keeps exactly as written"
+          loading="lazy"
+        />
+      </picture>
+      <figcaption>Highlighted: what the rewriter never touches — names, dates, numbers and quoted text stay exactly as written.</figcaption>
+    </figure>
+  );
+}
 
 function sectionChildren(s: SectionCopy) {
   const children: React.ReactNode[] = [];
   if (s.body) children.push(<p key="body">{renderCopy(s.body)}</p>);
   if (s.items?.length) children.push(<Points key="items" items={s.items.map((it: { title?: string; text?: string; body?: string }) => ({ ...it, title: it.title ? stripMd(it.title) : it.title, text: it.body ?? it.text }))} />);
+  if (s.id === "protected-text") children.push(<AnchorsFigure key="anchors" />);
   return children;
 }
 
@@ -66,7 +99,7 @@ export function HomePage() {
   const sections = (home.sections as SectionCopy[]).filter((s) => s.id !== "tool");
   const tool = (home.sections as SectionCopy[]).find((s) => s.id === "tool");
   const closing = sections.find((s) => s.id === "closing");
-  const rest = sections.filter((s) => s.id !== "closing" && !DEPTH_IDS.has(s.id));
+  const rest = sections.filter((s) => s.id !== "closing");
   const faq = (home.faq as { question: string; answer: string }[]) ?? [];
   const cta = home.ctas?.find((c: { primary?: boolean }) => c.primary) ?? home.ctas?.[0];
   const examples = tool?.steps?.length ? (

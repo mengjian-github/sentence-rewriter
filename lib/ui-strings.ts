@@ -61,6 +61,8 @@ const primary = {
   protectedLegendBody: "Prices, quoted text, dates, names, negations (like “might”) and hedges are never reworded.",
   charLimitError: "That text is longer than one sentence. Rewrite it in pieces of about 300 characters or fewer.",
   tooLongAction: "Clear and start again",
+  feedbackInvite: "Did this rewrite help?",
+  feedbackDismiss: "Dismiss the feedback link",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -20,12 +20,13 @@
 .doc-toc a:hover { background: var(--surface-alt); color: var(--text); text-decoration: underline; }
 
 .doc-col { max-width: 72ch; }
-.doc-col-wide { max-width: 84ch; }
+.doc-col-wide { max-width: 76ch; }
 .doc-sec { scroll-margin-top: 24px; }
 .doc-sec + .doc-sec { margin-top: 44px; }
 .doc-sec h2 { font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
 .doc-body > * + * { margin-top: 12px; }
-.doc-body p { font-size: 17px; line-height: 1.68; margin: 0; color: var(--text); }
+.doc-body p { font-size: 17px; line-height: 1.68; margin: 0; color: var(--text); text-wrap: pretty; }
+.doc-body h1, .doc-body h2, .doc-body h3 { text-wrap: balance; }
 .doc-body p.doc-note { background: var(--surface-alt); border-radius: 10px; padding: 14px 16px; font-size: 16px; }
 .doc-list, .doc-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
 .doc-list li, .doc-steps li { font-size: 17px; line-height: 1.6; }

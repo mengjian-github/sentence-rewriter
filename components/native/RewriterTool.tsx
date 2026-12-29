@@ -73,6 +73,7 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
   const [applied, setApplied] = useState<Set<number>>(new Set());
   const [hint, setHint] = useState("");
   const [copied, setCopied] = useState(false);
+  const [feedbackHidden, setFeedbackHidden] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const typed = text.trim().length > 0;
@@ -142,6 +143,8 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
       const r = runRewrite(SAMPLE, mode);
       setResult(r);
       resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      track("task_start", { capability: "sentence-rewriter", sample: true });
+      track("task_complete", { capability: "sentence-rewriter", outcome: r.changed ? "rewritten" : "kept", sample: true });
     } catch {
       /* the sample input stays; the visitor can press Rewrite */
     }
@@ -325,6 +328,13 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
             <button type="button" className="rw-quiet" onClick={copy} data-shipsite-export="copy">{copied ? t.copiedAction : t.copyAction}</button>
             <button type="button" className="rw-quiet" onClick={download} data-shipsite-export="txt">{t.downloadAction}</button>
           </div>
+          {feedbackHidden ? null : (
+            <p className="rw-feedback">
+              {t.feedbackInvite}{" "}
+              <a href="/support/">Tell us</a>
+              <button type="button" className="rw-quiet" aria-label={t.feedbackDismiss} onClick={() => setFeedbackHidden(true)}>×</button>
+            </p>
+          )}
         </>
       )}
     </div>
