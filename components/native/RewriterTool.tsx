@@ -1,80 +1,114 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { ToolFrame } from "@/components/Layout";
-import { rewrite, type Mode, type RewriteResult } from "@/lib/rewriter";
+import { rewrite, splitSentences, type Mode, type RewriteResult } from "@/lib/rewriter";
+import { ToolFrame, PrimaryAction, Field } from "@/components/Layout";
 import type { UiStrings } from "@/lib/ui-strings";
+import { formatMessage } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
-const SAMPLE = "Due to the fact that Maya cannot attend on May 12, we will postpone the call until further notice.";
-const MODES: Mode[] = ["concise", "plain", "formal"];
-const MAX_CHARS = 300;
+const SAMPLE = "Due to the fact that we have not received the signed documents, payment will not be processed until such time as they are received by our office.";
 
-export function RewriterTool({ id, t }: { id: string; t: UiStrings }) {
-  const [input, setInput] = useState("");
+/** The rewriting workbench: type a sentence, pick a register, rewrite it.
+ * Everything runs locally in the browser; nothing is uploaded. */
+export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
+  const [text, setText] = useState("");
   const [mode, setMode] = useState<Mode>("concise");
   const [result, setResult] = useState<RewriteResult | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [applied, setApplied] = useState<Set<number>>(new Set());
+  const [hint, setHint] = useState("");
   const [copied, setCopied] = useState(false);
-  const [showSampleNote, setShowSampleNote] = useState(false);
-  const [showOriginal, setShowOriginal] = useState(true);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const [overflow, setOverflow] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
 
-  const tooLong = input.trim().length > MAX_CHARS;
-  const ready = input.trim().length > 0 && !tooLong;
-  const words = useMemo(() => input.trim() ? input.trim().split(/\s+/).length : 0, [input]);
+  const sentence = useMemo(() => {
+    const trimmed = text.trim();
+    if (!trimmed) return "";
+    const parts = splitSentences(trimmed);
+    return parts[0] ?? trimmed;
+  }, [text]);
+  const multiSentence = splitSentences(text.trim()).length > 1;
+  const nonEnglish = text.trim().length > 0 && !/[A-Za-z]/.test(text.trim());
+  const tooLong = text.length > 20000;
+  const ready = sentence.length > 0 && !tooLong;
 
-  function run() {
-    if (!input.trim()) {
-      setError(t.rewriteNotReadyHint);
-      inputRef.current?.focus();
-      return;
+  const candidates = useMemo(() => {
+    if (!result) return [] as { mode: Mode; output: string }[];
+    const out: { mode: Mode; output: string }[] = [];
+    for (const other of ["concise", "plain", "formal"] as Mode[]) {
+      if (other === result.mode) continue;
+      const r = rewrite(sentence, other);
+      if (r.changed && r.output !== result.output) out.push({ mode: other, output: r.output });
     }
-    if (tooLong) {
-      setError(t.charLimitError);
-      return;
+    return out;
+  }, [result, sentence]);
+
+  /** The lead wording with each suggestion applied or reverted. */
+  const leadOutput = useMemo(() => {
+    if (!result) return "";
+    if (applied.size === 0) return result.output;
+    const pieces: string[] = [];
+    result.diff.forEach((part, i) => {
+      if (part.type === "same") pieces.push(part.text);
+      else pieces.push(applied.has(i) ? part.new : part.old);
+    });
+    return pieces.join("").replace(/\s+/g, " ").trim();
+  }, [result, applied]);
+
+  const finalState = result ? "success" : hint || tooLong ? "error" : "idle";
+
+  function onChange(value: string) {
+    setText(value);
+    if (result || hint) {
+      setResult(null);
+      setHint("");
+      setApplied(new Set());
     }
-    setError(null);
-    setCopied(false);
-    const next = rewrite(input.trim(), mode);
-    setResult(next);
-    setShowOriginal(false);
   }
 
-  // Changing the register re-renders the same sentence in place: the setting sits beside the result it changes.
-  function chooseMode(next: Mode) {
-    setMode(next);
-    if (result && input.trim() && !tooLong) {
-      const updated = rewrite(input.trim(), next);
-      setResult(updated);
-      setShowOriginal(false);
+  function run() {
+    if (!text.trim()) {
+      setHint(formatMessage(t.rewriteNotReadyHint, {}));
+      return;
+    }
+    if (tooLong) return;
+    track("task_start", { capability: "sentence-rewriter" });
+    try {
+      const r = rewrite(sentence, mode);
+      setResult(r);
+      setApplied(new Set());
+      setHint("");
+      resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      track("task_complete", { capability: "sentence-rewriter", outcome: r.changed ? "rewritten" : "kept" });
+    } catch {
+      setHint(t.rewriteNotReadyHint);
+      track("task_error", { capability: "sentence-rewriter", reason: "rewrite_failed", retry: true });
     }
   }
 
   function loadSample() {
-    setError(null);
-    setInput(SAMPLE);
-    setShowSampleNote(true);
-    setShowOriginal(false);
-    inputRef.current?.focus();
+    onChange(SAMPLE);
   }
 
   function reset() {
-    setInput("");
+    setText("");
     setResult(null);
-    setError(null);
+    setApplied(new Set());
+    setHint("");
     setCopied(false);
-    setShowSampleNote(false);
-    setShowOriginal(false);
+  }
+
+  function undoAll() {
+    setApplied(new Set());
   }
 
   async function copy() {
-    if (!result) return;
     try {
-      await navigator.clipboard.writeText(result.output);
+      await navigator.clipboard.writeText(leadOutput);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1500);
     } catch {
-      setError(t.copyAction + " — clipboard unavailable, select the text instead.");
+      setCopied(false);
     }
   }
 
@@ -83,11 +117,9 @@ export function RewriterTool({ id, t }: { id: string; t: UiStrings }) {
     const lines = [
       t.exportHeading,
       "",
-      t.exportOriginal,
-      input.trim(),
-      "",
-      t.exportRewritten.replace("{mode}", t["register" + mode.charAt(0).toUpperCase() + mode.slice(1) as "registerConcise" | "registerPlain" | "registerFormal"]),
-      result.output,
+      `${t.exportOriginal}: ${sentence}`,
+      `${formatMessage(t.exportRewritten, { mode })}: ${leadOutput}`,
+      ...candidates.map((c) => `${formatMessage(t.exportAlternative, { mode: c.mode })}: ${c.output}`),
       "",
       t.exportProtected,
     ];
@@ -100,84 +132,164 @@ export function RewriterTool({ id, t }: { id: string; t: UiStrings }) {
     URL.revokeObjectURL(url);
   }
 
-  const modeName = (m: Mode) => t["register" + m.charAt(0).toUpperCase() + m.slice(1) as "registerConcise" | "registerPlain" | "registerFormal"];
+  const input = (
+    <div className="rw-inputs">
+      <Field label={t.inputLabel}>
+        <textarea
+          data-tool-input="sentence"
+          value={text}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={t.inputPlaceholder}
+          rows={3}
+          aria-label={t.inputLabel}
+        />
+        {text.trim() ? (
+          <span className="rw-count">{formatMessage(t.wordCount, { words: String(text.trim().split(/\s+/).length) })}</span>
+        ) : (
+          <span className="rw-hint">{t.inputHint}</span>
+        )}
+      </Field>
+      <div className="rw-row">
+        <label className="rw-mode">
+          <span>{t.registerLabel}</span>
+          <select data-tool-input="mode" value={mode} onChange={(e) => setMode(e.target.value as Mode)} aria-label={t.registerLabel}>
+            <option value="concise">{t.registerConcise}</option>
+            <option value="plain">{t.registerPlain}</option>
+            <option value="formal">{t.registerFormal}</option>
+          </select>
+        </label>
+        <div className="rw-actions">
+          <button type="button" className="rw-quiet" onClick={loadSample} data-shipsite-sample>{t.sampleAction}</button>
+          <button type="button" className="rw-quiet" onClick={reset}>{t.resetAction}</button>
+        </div>
+      </div>
+      {hint ? <p className="rw-hint" role="status">{hint}</p> : null}
+      {tooLong ? (
+        <p className="rw-error" role="alert">
+          {t.charLimitError} <button type="button" className="rw-quiet" onClick={reset}>{t.tooLongAction}</button>
+        </p>
+      ) : null}
+      <PrimaryAction onClick={run} data-jtbd-action="rewrite-sentence" aria-disabled={!ready} className={ready ? "rw-ready" : "rw-notready"}>{ready ? t.rewriteAction : t.notReadyAction}</PrimaryAction>
+      <p className="rw-privacy">{t.privacyNote}</p>
+    </div>
+  );
+
+  const resultPanel = (
+    <div ref={resultRef} className="rw-result" data-tool-result>
+      {overflow ? (
+        <p className="rw-error" role="alert">{t.charLimitError}</p>
+      ) : null}
+      {!result ? (
+        overflow ? null : (
+          <p className="rw-empty">{t.resultWaiting}</p>
+        )
+      ) : (
+        <>
+          <p className="rw-result-label">{t.resultLabel}</p>
+          <p className="rw-output" data-tool-output lang="en">{leadOutput}</p>
+          <p className="rw-meta">
+            {result.changed
+              ? formatMessage(t.wordChange, { before: String(result.wordsBefore), after: String(result.wordsAfter) })
+              : t.noRewriteNotice}
+          </p>
+          {result.changed ? (
+            <>
+              <p className="rw-why">{result.why}</p>
+              <div className="rw-diff" role="group" aria-label={t.diffChangedLabel}>
+                {result.diff.map((part, i) =>
+                  part.type === "same" ? (
+                    <span key={i}>{part.text}</span>
+                  ) : (
+                    <span key={i} className={applied.has(i) ? "rw-ins" : "rw-del"}>
+                      {applied.has(i) ? part.new : part.old}
+                    </span>
+                  ),
+                )}
+              </div>
+              {result.diff.some((p, i) => p.type === "changed") ? (
+                <div className="rw-suggestions">
+                  <p className="rw-side-label">{t.suggestionsLabel}</p>
+                  <ul>
+                    {result.diff.map((part, i) =>
+                      part.type === "changed" ? (
+                        <li key={i}>
+                          <span className="rw-old">{part.old}</span> → <span className="rw-new">{part.new}</span>
+                          <button
+                            type="button"
+                            className="rw-quiet"
+                            onClick={() => {
+                              const next = new Set(applied);
+                              if (next.has(i)) next.delete(i);
+                              else next.add(i);
+                              setApplied(next);
+                            }}
+                          >
+                            {applied.has(i) ? t.revertAction : t.applyAction}
+                          </button>
+                        </li>
+                      ) : null,
+                    )}
+                  </ul>
+                  {applied.size > 0 ? (
+                    <button type="button" className="rw-quiet" onClick={undoAll}>{t.undoAllAction}</button>
+                  ) : null}
+                </div>
+              ) : null}
+            </>
+          ) : null}
+          {result.protectedSpans.length > 0 ? (
+            <div className="rw-protected">
+              <p className="rw-side-label">{t.protectedLegendTitle}</p>
+              <div className="rw-chips">
+                {result.protectedSpans.map((span, i) => (
+                  <code key={i} className="rw-chip" title={t.diffProtectedLabel}>{span}</code>
+                ))}
+              </div>
+            </div>
+          ) : null}
+          {candidates.length > 0 ? (
+            <div className="rw-alternatives">
+              <p className="rw-side-label">{t.otherWordingLabel}</p>
+              <ul>
+                {candidates.map((c) => (
+                  <li key={c.mode}>
+                    <span className="rw-alt-text">{c.output}</span>
+                    <button
+                      type="button"
+                      className="rw-quiet"
+                      onClick={() => {
+                        setMode(c.mode);
+                        setResult(rewrite(sentence, c.mode));
+                        setApplied(new Set());
+                      }}
+                    >
+                      {t.useWordingAction}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <div className="rw-export">
+            <button type="button" className="rw-quiet" onClick={copy} data-shipsite-export="copy">{copied ? t.copiedAction : t.copyAction}</button>
+            <button type="button" className="rw-quiet" onClick={download} data-shipsite-export="txt">{t.downloadAction}</button>
+          </div>
+        </>
+      )}
+    </div>
+  );
 
   return (
-    <ToolFrame
-      id={id}
-      label={t.toolLabel}
-      state={result ? "success" : "idle"}
-      input={
-        <div className="rw-input">
-          <label className="rw-label" htmlFor={id + "-text"}>{t.inputLabel}</label>
-          <textarea
-            id={id + "-text"}
-            ref={inputRef}
-            className="rw-text"
-            value={input}
-            placeholder={t.inputPlaceholder}
-            onChange={(e) => { setInput(e.target.value); setShowSampleNote(false); if (error && e.target.value.trim() && e.target.value.trim().length <= MAX_CHARS) setError(null); }}
-            rows={3}
-            maxLength={1200}
-            aria-describedby={tooLong ? id + "-limit" : undefined}
-          />
-          <p className="rw-count" aria-live="polite">
-            {words} {words === 1 ? "word" : "words"}
-            {input.trim().length ? ` · ${input.trim().length}/${MAX_CHARS}` : ""}
-            {tooLong ? <span className="rw-limit" id={id + "-limit"}> — {t.charLimitError}</span> : null}
-          </p>
-          <div className="rw-actions">
-            <button
-              type="button"
-              className="ss-primary rw-primary"
-              aria-disabled={!ready}
-              onClick={(e) => { if (!ready) { e.preventDefault(); run(); } else run(); }}
-            >
-              {ready ? t.rewriteAction : t.inputPlaceholder.split("…")[0]}
-            </button>
-            <button type="button" className="ss-secondary" onClick={loadSample} data-shipsite-sample="">{t.sampleAction}</button>
-            <button type="button" className="rw-quiet" onClick={reset}>{t.resetAction}</button>
-          </div>
-          <div className="rw-register" role="group" aria-label={t.registerLabel}>
-            {MODES.map((m) => (
-              <button key={m} type="button" className="rw-mode" aria-pressed={mode === m} onClick={() => chooseMode(m)}>
-                {modeName(m)}
-              </button>
-            ))}
-          </div>
-          {showSampleNote ? <p className="rw-sample-note">{t.sampleNote}</p> : null}
-          {error ? <p className="rw-error" role="alert">{error}</p> : null}
-        </div>
-      }
-      result={
-        result ? (
-          <div className="rw-result" aria-label={t.resultAria}>
-            <p className="rw-result-label">{t.resultLabel}</p>
-            <p className="rw-output">{result.output}</p>
-            {result.why ? <p className="rw-why">{result.why}</p> : null}
-            <p className="rw-meta">
-              {result.changed
-                ? `${result.wordsBefore} → ${result.wordsAfter} words`
-                : t.noRewriteNotice}
-            </p>
-            {result.protectedSpans.length ? (
-              <p className="rw-protected">{t.diffProtectedLabel}: {result.protectedSpans.map((span, i) => (
-                <span key={i} className="rw-chip">{span}</span>
-              ))}</p>
-            ) : null}
-            <div className="rw-detail">
-              <button type="button" className="rw-quiet" aria-expanded={showOriginal} onClick={() => setShowOriginal(!showOriginal)}>
-                {t.exportOriginal}
-              </button>
-              {showOriginal ? <blockquote className="rw-original">{input.trim()}</blockquote> : null}
-            </div>
-            <div className="rw-export">
-              <button type="button" className="ss-secondary" onClick={copy}>{copied ? t.copiedAction : t.copyAction}</button>
-              <button type="button" className="ss-secondary" onClick={download}>{t.downloadAction}</button>
-            </div>
-          </div>
-        ) : null
-      }
-    />
+    <div
+      className="rw-root"
+      data-capability="sentence-rewriter"
+      data-operation="rewrite-sentence"
+      data-state={finalState}
+      data-shipsite-manual-tasks=""
+    >
+      <ToolFrame id={id} label={t.toolLabel} input={input} result={result ? resultPanel : null} />
+      {multiSentence && text.trim() ? <p className="rw-note">{t.oneSentenceNotice}</p> : null}
+      {nonEnglish ? <p className="rw-note">{t.notEnglishNotice}</p> : null}
+    </div>
   );
 }

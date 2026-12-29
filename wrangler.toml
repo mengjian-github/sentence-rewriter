@@ -26,6 +26,11 @@ SHIPSITE_ENVIRONMENT = "production"
 name = "sentencerewriter-org-preview"
 workers_dev = true
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "sentencerewriter-db"
+database_id = "3ec58406-d983-4931-8fd1-ca649c8d81f9"
+
 [env.preview.assets]
 directory = "dist"
 binding = "ASSETS"
@@ -45,6 +50,11 @@ SHIPSITE_ENVIRONMENT = "preview"
 [env.production]
 name = "sentencerewriter-org"
 workers_dev = true
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "sentencerewriter-db"
+database_id = "3ec58406-d983-4931-8fd1-ca649c8d81f9"
 
 [env.production.assets]
 directory = "dist"

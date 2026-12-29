@@ -49,7 +49,8 @@ export function SiteFooter({ config, currentPath }: { config: SiteConfig; curren
         <>
           {config.footerNote ? <p>{config.footerNote}</p> : null}
           <p className="ss-footer-fine">
-            © {new Date().getFullYear()} {name}
+            © {new Date().getFullYear()} {name} ·{" "}
+            <a href="https://shipsite.ai" target="_blank" rel="noopener noreferrer">Made with ShipSite</a>
           </p>
         </>
       }

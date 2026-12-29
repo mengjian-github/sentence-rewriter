@@ -196,12 +196,100 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// ---------------------------------------------------------------------------
+// The site's own API: the contact form's inbox and the event observer's sink.
+// Both read the site's D1 database (binding DB) and answer JSON. A request the
+// routes do not name falls through to the assets layer untouched.
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Rate limit per visitor address in this isolate's memory: 5 messages per
+// 10 minutes. A cold isolate starts fresh, which only ever loosens the limit.
+const contactHits = new Map();
+function contactRateLimited(ip) {
+  const now = Date.now();
+  const windowStart = now - 10 * 60 * 1000;
+  const hits = (contactHits.get(ip) ?? []).filter((t) => t > windowStart);
+  if (hits.length >= 5) { contactHits.set(ip, hits); return true; }
+  hits.push(now);
+  contactHits.set(ip, hits);
+  if (contactHits.size > 5000) contactHits.clear();
+  return false;
+}
+
+function clientIp(request) {
+  return request.headers.get("CF-Connecting-IP") ?? "unknown";
+}
+
+function readPath(request) {
+  try {
+    const referer = request.headers.get("Referer");
+    if (referer) return new URL(referer).pathname;
+  } catch { /* no referer */ }
+  return new URL(request.url).pathname;
+}
+
+async function handleApi(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname === "/api/_site/contact" && request.method === "POST") {
+    let body;
+    try { body = await request.json(); } catch { return json({ ok: false, error: "bad_request" }, 400); }
+    const email = String(body?.email ?? "").trim();
+    const message = String(body?.message ?? "").trim();
+    if (!EMAIL_RE.test(email) || message.length < 2 || message.length > 5000) {
+      return json({ ok: false, error: "invalid" }, 422);
+    }
+    if (contactRateLimited(clientIp(request))) return json({ ok: false, error: "rate_limited" }, 429);
+    if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+    const payload = JSON.stringify({
+      name: String(body?.name ?? "").slice(0, 200),
+      email: email.slice(0, 320),
+      subject: String(body?.subject ?? "").slice(0, 300),
+      message: message.slice(0, 5000),
+    });
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+        .bind(crypto.randomUUID(), readPath(request), payload, new Date().toISOString()).run();
+    } catch {
+      return json({ ok: false, error: "storage_failed" }, 503);
+    }
+    return json({ ok: true });
+  }
+  if (url.pathname === "/api/_site/events" && request.method === "POST") {
+    // The kit's observer posts one {name, path, props, sid} per event. Aggregate
+    // mode keeps no identifiers: sid is accepted and never stored.
+    let body;
+    try { body = await request.json(); } catch { return new Response(null, { status: 204 }); }
+    const name = String(body?.name ?? "").slice(0, 120);
+    if (!name) return new Response(null, { status: 204 });
+    const props = { ...(typeof body?.props === "object" && body?.props ? body.props : {}) };
+    if (env.SHIPSITE_EVENT_VERSION) props.site_version_id = env.SHIPSITE_EVENT_VERSION;
+    if (env.DB) {
+      try {
+        await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)")
+          .bind(name, String(body?.path ?? "").slice(0, 300), JSON.stringify(props), new Date().toISOString()).run();
+      } catch { /* An event the log cannot keep is still accepted. */ }
+    }
+    return new Response(null, { status: 204 });
+  }
+  return null;
+}
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const api = await handleApi(request, env);
+    if (api) return api;
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

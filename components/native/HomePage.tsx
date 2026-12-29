@@ -1,6 +1,8 @@
 import { HeroTool, Section, Points, Closing, Faq } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { RewriterTool } from "@/components/native/RewriterTool";
+import { renderCopy } from "@/components/native/renderCopy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import home from "@/content/home.json";
 
@@ -13,10 +15,14 @@ type SectionCopy = {
   steps?: { title?: string; text?: string }[];
 };
 
+function stripMd(text: string) {
+  return text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
+}
+
 function sectionChildren(s: SectionCopy) {
-  const children = [];
-  if (s.body) children.push(<p key="body">{s.body}</p>);
-  if (s.items?.length) children.push(<Points key="items" items={s.items} />);
+  const children: React.ReactNode[] = [];
+  if (s.body) children.push(<p key="body">{renderCopy(s.body)}</p>);
+  if (s.items?.length) children.push(<Points key="items" items={s.items.map((it) => ({ ...it, title: it.title ? stripMd(it.title) : it.title, text: it.text ? stripMd(it.text) : it.text }))} />);
   return children;
 }
 
@@ -41,9 +47,9 @@ export function HomePage() {
 
   return (
     <>
-      <SiteHeader path="/" />
+      <SiteHeader config={siteConfig} currentPath="/" />
       <main id="main">
-        <HeroTool id="rewrite" title={home.h1 ?? home.title} intro={home.heroText} examples={examples}>
+        <HeroTool id="tool" title={home.h1 ?? home.title} intro={home.heroText} examples={examples}>
           <RewriterTool id="rewrite-tool" t={t} />
         </HeroTool>
 
@@ -52,7 +58,7 @@ export function HomePage() {
             key={s.id}
             id={s.id}
             title={s.title}
-            lead={s.lead}
+            lead={s.lead ? stripMd(s.lead) : undefined}
             band={index % 3 === 1}
           >
             {sectionChildren(s)}
@@ -61,7 +67,7 @@ export function HomePage() {
 
         {faq.length ? (
           <Section id="faq" title={faqHeading(faq)}>
-            <Faq items={faq.map((f) => ({ question: f.question, answer: f.answer }))} />
+            <Faq items={faq.map((f) => ({ question: stripMd(f.question), answer: stripMd(f.answer) }))} />
           </Section>
         ) : null}
 
@@ -70,13 +76,13 @@ export function HomePage() {
           title={closing?.title ?? "Try your own sentence"}
           line={closing?.body ?? closing?.lead}
           action={
-            <a className="ss-primary ss-closing-link" href="#rewrite">
+            <a className="ss-primary ss-closing-link" href="#tool">
               {cta?.label ?? "Rewrite your sentence"}
             </a>
           }
         />
       </main>
-      <SiteFooter path="/" />
+      <SiteFooter config={siteConfig} currentPath="/" />
     </>
   );
 }

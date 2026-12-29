@@ -1,0 +1,95 @@
+/* Inner pages and document layout for Sentence Rewriter. Tokens come from recipe-styles.ts. */
+.doc-main { background: var(--background); color: var(--text); }
+.doc-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.doc-hero { background: var(--brand-stage); color: #F3F0EA; padding: 56px 0 48px; }
+.doc-hero .doc-wrap { display: flex; flex-direction: column; gap: 12px; }
+.doc-hero h1 { color: #F3F0EA; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; margin: 0; }
+.doc-hero p { color: #F3F0EA; max-width: 62ch; font-size: 18px; margin: 0; }
+
+.doc-plain-hero { padding: 64px 0 24px; }
+.doc-plain-hero h1 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; margin: 0 0 12px; max-width: 22ch; }
+.doc-plain-hero p { font-size: 18px; color: var(--muted); max-width: 60ch; margin: 0; }
+
+.doc-band { padding: 48px 0 64px; }
+.doc-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
+.doc-toc { position: sticky; top: 24px; }
+.doc-toc-title { font-family: var(--font-heading); font-size: 16px; font-weight: 600; margin: 0 0 10px; color: var(--text); }
+.doc-toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.doc-toc a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.doc-toc a:hover { background: var(--surface-alt); color: var(--text); text-decoration: underline; }
+
+.doc-col { max-width: 72ch; }
+.doc-col-wide { max-width: 84ch; }
+.doc-sec { scroll-margin-top: 24px; }
+.doc-sec + .doc-sec { margin-top: 44px; }
+.doc-sec h2 { font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
+.doc-body > * + * { margin-top: 12px; }
+.doc-body p { font-size: 17px; line-height: 1.68; margin: 0; color: var(--text); }
+.doc-body p.doc-note { background: var(--surface-alt); border-radius: 10px; padding: 14px 16px; font-size: 16px; }
+.doc-list, .doc-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.doc-list li, .doc-steps li { font-size: 17px; line-height: 1.6; }
+.doc-list li strong, .doc-steps li strong { font-weight: 600; }
+.doc-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.doc-table-wrap { overflow-x: auto; margin-top: 16px; }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.doc-table th, .doc-table td { text-align: left; padding: 10px 12px; vertical-align: top; }
+.doc-table thead th { background: var(--brand-stage); color: #F3F0EA; font-weight: 600; }
+.doc-table tbody tr:nth-child(odd) td { background: var(--surface); }
+.doc-table tbody tr:nth-child(even) td { background: #FAF8F5; }
+.doc-table caption { caption-side: top; text-align: left; padding-bottom: 8px; color: var(--muted); font-size: 15px; }
+
+.doc-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; padding-top: 8px; }
+.doc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border-radius: var(--radius-control); background: var(--accent); color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid var(--accent); }
+.doc-btn:hover { background: #3F1435; border-color: #3F1435; color: #FFFFFF; text-decoration: none; }
+.doc-btn-quiet { background: transparent; color: var(--accent); border-color: var(--accent); }
+.doc-btn-quiet:hover { background: var(--surface-alt); color: #3F1435; }
+
+.doc-back { background: var(--surface-alt); padding: 40px 0; margin-top: 56px; }
+.doc-back-inner { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; }
+.doc-back h2 { margin: 0; font-size: 24px; }
+.doc-back p { margin: 0; max-width: 56ch; color: var(--text); }
+
+.doc-faq { margin-top: 56px; }
+.doc-faq h2 { font-size: 28px; margin: 0 0 16px; }
+.doc-faq-list { display: flex; flex-direction: column; gap: 10px; }
+.doc-faq-item { background: var(--surface); border-radius: var(--radius); padding: 4px 20px; }
+.doc-faq-item summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 14px 0; list-style-position: inside; }
+.doc-faq-item p { margin: 0 0 16px; font-size: 16px; line-height: 1.65; color: var(--text); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: start; }
+.contact-card { background: var(--surface); border-radius: var(--radius); padding: 28px; }
+.contact-card h2 { font-size: 24px; margin: 0 0 8px; }
+.contact-card p { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.contact-field { display: flex; flex-direction: column; gap: 6px; }
+.contact-field label { font-weight: 600; font-size: 15px; }
+.contact-field .hint { color: var(--muted); font-size: 14px; }
+.contact-form button[type=submit] { align-self: flex-start; min-width: 180px; }
+.contact-status { min-height: 24px; margin: 4px 0 0; font-size: 15px; color: var(--text); }
+.contact-status[data-state=error] { color: var(--error); }
+.contact-status[data-state=ok] { color: #1F5C3A; }
+.contact-side { display: flex; flex-direction: column; gap: 24px; }
+.contact-side-card { background: var(--surface-alt); border-radius: var(--radius); padding: 22px 24px; }
+.contact-side-card h2 { font-size: 20px; margin: 0 0 8px; }
+.contact-side-card p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+
+/* Support */
+.support-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: start; }
+.support-aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 18px; background: var(--surface); border-radius: var(--radius); padding: 24px; }
+.support-aside h2 { font-size: 20px; margin: 0; }
+.support-aside p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .doc-layout, .contact-grid, .support-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .doc-toc, .support-aside { position: static; }
+  .doc-toc ul { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .doc-hero { padding: 36px 0 32px; }
+  .doc-plain-hero { padding: 40px 0 16px; }
+  .doc-band { padding: 28px 0 44px; }
+  .contact-card { padding: 22px 18px; }
+  .doc-wrap { padding: 0 18px; }
+  .doc-sec h2 { font-size: 23px; }
+  .doc-body p, .doc-list li, .doc-steps li { font-size: 16px; }
+}
