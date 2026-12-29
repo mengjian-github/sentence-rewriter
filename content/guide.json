@@ -1,0 +1,152 @@
+{
+  "path": "/guide/",
+  "h1": "How the sentence rewriter works — rules, modes and limits",
+  "title": "Guide — Sentence Rewriter",
+  "description": "The full detail behind the rewriter: what it protects, how each mode works, its limits, and fixes for results that read wrong.",
+  "heroText": "Everything on this page is detail for people who want to check how the tool decides. The tool itself and the short version live on the home page.",
+  "lastUpdated": "2026-12-29",
+  "sections": [
+    {
+      "id": "protected-text",
+      "title": "What counts as protected text",
+      "body": "Some parts of a sentence carry facts that a rewrite must never touch. The rules treat these as protected text and leave them byte for byte identical in every alternative.",
+      "items": [
+        {
+          "title": "Names",
+          "body": "Maya, Dr. Okafor, ACME Ltd: names are matched and passed through, because a rewritten sentence that lost or altered a name is worse than no rewrite at all."
+        },
+        {
+          "title": "Negation",
+          "body": "A *not*, *never* or *cannot* is a fact, not filler. The rules never drop or flip one, so \"we cannot accept\" stays a refusal in every wording."
+        },
+        {
+          "title": "Modal strength",
+          "body": "Words like *might*, *could* and *must* say how sure something is. A concise sentence that turns *might* into *is* quietly upgrades a guess into a claim, so the modal word survives."
+        },
+        {
+          "title": "Numbers and prices",
+          "body": "$25.50 stays $25.50. Dates, percentages, quantities and currency amounts are matched exactly, including decimals and currency symbols."
+        },
+        {
+          "title": "Quoted text",
+          "body": "Anything inside quotation marks is somebody else's wording. A rewrite may change the sentence around a quote; it never changes the words inside the quotes."
+        },
+        {
+          "title": "URLs and citations",
+          "body": "Links, DOIs, page references and bracketed citations survive untouched, because breaking a URL or a reference destroys the one thing it exists for."
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": "Three registers, one sentence",
+      "body": "The same sentence can be tightened, simplified or formalised, and those are different jobs. Each mode draws on a different set of rewrite rules, and you can compare all three before choosing.",
+      "items": [
+        {
+          "title": "Concise sentence",
+          "body": "Cuts filler without touching facts: \"due to the fact that\" becomes \"because\", \"at this point in time\" becomes \"now\", doubled words collapse. The test is whether a careful reader gets the same meaning from fewer words."
+        },
+        {
+          "title": "Plain sentence",
+          "body": "Swaps bureaucratic phrases for everyday words: \"We are in receipt of your payment\" becomes \"We received your payment\". The reader should not need to know office boilerplate to follow you."
+        },
+        {
+          "title": "Formal sentence",
+          "body": "Raises the register for applications and letters: \"I want to ask for an extension\" becomes \"I would like to ask for an extension\". Politeness is added around the request, never over the facts."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this tool honestly does not do",
+      "body": "A local rule engine has real limits, and saying them is more useful than promising a model it does not run.",
+      "items": [
+        {
+          "title": "It is a rephraser, not a ghostwriter",
+          "body": "The rules rearrange and replace wording. They do not add arguments, invent examples, or fix an argument that is missing from your draft."
+        },
+        {
+          "title": "Deep restructuring is out of scope",
+          "body": "A long sentence with several dependent clauses may get fewer suggestions than you hoped. Turning a 60-word sentence into three short ones is an editorial job the rules do not attempt."
+        },
+        {
+          "title": "English only",
+          "body": "The pattern library matches English phrasing. Pasting text in another language returns your sentence unchanged rather than a guess."
+        },
+        {
+          "title": "Style is still your call",
+          "body": "Every suggestion is optional, and two writers can legitimately want different ones. The tool removes the typing; the judgment about which wording fits your reader stays with you."
+        },
+        {
+          "title": "No guarantee of perfect meaning",
+          "body": "The rules protect names, negation, quantities, modal strength, quotes, links and citations, and that protection is testable. No rewriting tool can promise that every nuance of every sentence survives; read the diff before you accept it."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If something looks off",
+      "body": "Most questions that reach us fall into one of these cases.",
+      "items": [
+        {
+          "title": "No suggestions appear",
+          "body": "That is the honest empty state at work: the tool found no change that is safe for this sentence. Try another register, or reword the parts you already know are wordy and check again."
+        },
+        {
+          "title": "The result vanishes when I edit",
+          "body": "That is deliberate. When the input changes, a stale output would mislead you, so the old result and its export are cleared and you rewrite from the new text."
+        },
+        {
+          "title": "Pasted text looks strange",
+          "body": "Only plain text is accepted, and it is rendered safely, so formatting from a word processor is stripped. If curly quotes from another app confuse a pattern, replace them with straight quotes and try again."
+        },
+        {
+          "title": "Nothing is sent anywhere",
+          "body": "Rewriting happens in your browser with no network call, so the tool keeps working even on a flaky connection. If a rewrite is wrong, that is a rule to fix, not a data leak — tell us through the [support page](/support/) with the sentence and the result you expected."
+        }
+      ]
+    },
+    {
+      "id": "before-you-send",
+      "title": "A quick check before you send",
+      "body": "Most sentences that need work are caught in the last two minutes before an email or a submission goes out. These checks catch the ones a spellchecker never flags.",
+      "items": [
+        {
+          "title": "Count the opening words",
+          "body": "If a sentence starts with \"due to the fact that\", \"in order to\" or \"at this point in time\", a concise rewrite shortens it — four words fewer for \"due to the fact that\" or \"at this point in time\", two for \"in order to\" — without losing anything. That is often the single best edit in a paragraph."
+        },
+        {
+          "title": "Read it aloud once",
+          "body": "A sentence you stumble over aloud usually reads worse on the page. Try the plain wording: everyday words survive a reading-aloud test far better than administrative phrases."
+        },
+        {
+          "title": "Match the register to the reader",
+          "body": "A client letter and a teammate chat need different formality. Generate the formal wording and the plain wording, then pick the one your reader would write themselves."
+        },
+        {
+          "title": "Leave a good sentence alone",
+          "body": "If every alternative reads no better than the original, keep the original. A rewrite is only worth taking when it shortens, clarifies or recalibrates tone; change for its own sake adds risk."
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who gets the most out of it",
+      "body": "The tool was built around one recurring moment: a sentence is about to go out, and it is not quite right yet.",
+      "items": [
+        {
+          "title": "Professionals writing to clients",
+          "body": "Consultants, accountants, support teams and anyone whose email is part of the product. The formal mode keeps the tone right; the concise mode keeps the reply short enough to be read."
+        },
+        {
+          "title": "Students and researchers",
+          "body": "Coursework, abstracts and cover letters where a citation, a statistic or a date must survive the edit exactly. Protected text handling exists largely for this group."
+        },
+        {
+          "title": "Non-native English writers",
+          "body": "If English is your second language, the diff shows precisely which word changed and why, so each accepted suggestion quietly teaches a pattern you can reuse without the tool next time."
+        }
+      ]
+    }
+  ]
+}

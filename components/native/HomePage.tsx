@@ -52,6 +52,8 @@ function HowFigure() {
   );
 }
 
+const DEPTH_IDS = new Set(["protected-text", "modes", "limitations", "troubleshooting", "before-you-send", "who-it-is-for"]);
+
 function sectionChildren(s: SectionCopy) {
   const children: React.ReactNode[] = [];
   if (s.body) children.push(<p key="body">{renderCopy(s.body)}</p>);
@@ -64,9 +66,7 @@ export function HomePage() {
   const sections = (home.sections as SectionCopy[]).filter((s) => s.id !== "tool");
   const tool = (home.sections as SectionCopy[]).find((s) => s.id === "tool");
   const closing = sections.find((s) => s.id === "closing");
-  const depthIds = ["protected-text", "modes", "limitations", "troubleshooting", "before-you-send", "who-it-is-for"];
-  const depth = sections.filter((s) => depthIds.includes(s.id ?? ""));
-  const rest = sections.filter((s) => s.id !== "closing" && !depthIds.includes(s.id ?? ""));
+  const rest = sections.filter((s) => s.id !== "closing" && !DEPTH_IDS.has(s.id));
   const faq = (home.faq as { question: string; answer: string }[]) ?? [];
   const cta = home.ctas?.find((c: { primary?: boolean }) => c.primary) ?? home.ctas?.[0];
   const examples = tool?.steps?.length ? (
@@ -101,23 +101,12 @@ export function HomePage() {
           </Section>
         ))}
 
-        {depth.length ? (
-          <details className="rw-depth">
-            <summary>Rules, limits and fixes — the fine print in one place</summary>
-            <p className="rw-depth-hint">
-              Each block below answers one question in depth. For a rewrite that changed your meaning, the{" "}
-              <a href="/support/">support page</a> and the <a href="#faq">questions below</a> carry the same guidance.
-            </p>
-            {depth.map((s, index) => (
-              <details className="rw-depth-item" key={s.id}>
-                <summary>{stripMd(s.title)}</summary>
-                <Section id={s.id} title={s.title} lead={s.lead ? stripMd(s.lead) : undefined} band={false} level={3}>
-                  {sectionChildren(s)}
-                </Section>
-              </details>
-            ))}
-          </details>
-        ) : null}
+        <Section id="guide-link" title="How it decides" lead="Rules, modes, limits and fixes for odd results — the full detail in one guide.">
+          <p>
+            Read the <a href="/guide/">guide to how the rewriter works</a> — what it protects, how each mode differs
+            and what to do when a result reads wrong — or send the sentence to the <a href="/support/">support page</a>.
+          </p>
+        </Section>
 
         {faq.length ? (
           <Section id="faq" title={faqHeading(faq)}>

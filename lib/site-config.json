@@ -45,6 +45,21 @@
       "lastModified": "2026-12-29"
     },
     {
+      "path": "/guide/",
+      "contentKey": "guide",
+      "title": "Guide — Sentence Rewriter",
+      "description": "How the sentence rewriter decides: what it protects, how each mode works, its limits and fixes for results that read wrong.",
+      "index": true,
+      "canonical": "/guide/",
+      "navLabel": "Guide",
+      "routeArchetype": "article_guide",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-29"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy — Sentence Rewriter",
@@ -187,6 +202,10 @@
     {
       "label": "Rewriter",
       "href": "/"
+    },
+    {
+      "label": "Guide",
+      "href": "/guide/"
     },
     {
       "label": "Support",
