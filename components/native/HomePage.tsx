@@ -12,7 +12,7 @@ type SectionCopy = {
   lead?: string;
   body?: string;
   items?: { title?: string; text?: string }[];
-  steps?: { title?: string; text?: string }[];
+  steps?: { title?: string; text?: string; body?: string }[];
 };
 
 function stripMd(text: string) {
@@ -22,7 +22,7 @@ function stripMd(text: string) {
 function sectionChildren(s: SectionCopy) {
   const children: React.ReactNode[] = [];
   if (s.body) children.push(<p key="body">{renderCopy(s.body)}</p>);
-  if (s.items?.length) children.push(<Points key="items" items={s.items.map((it) => ({ ...it, title: it.title ? stripMd(it.title) : it.title, text: it.text ? stripMd(it.text) : it.text }))} />);
+  if (s.items?.length) children.push(<Points key="items" items={s.items.map((it: { title?: string; text?: string; body?: string }) => ({ ...it, title: it.title ? stripMd(it.title) : it.title, text: it.body ?? it.text }))} />);
   return children;
 }
 
@@ -39,7 +39,7 @@ export function HomePage() {
       {tool.steps.map((step, index) => (
         <li key={index}>
           {step.title ? <strong>{step.title}</strong> : null}
-          {step.text ? <span>{step.text}</span> : null}
+          {(step.body ?? step.text) ? <span>{step.body ?? step.text}</span> : null}
         </li>
       ))}
     </ul>

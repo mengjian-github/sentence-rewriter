@@ -1,52 +1,100 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { rewrite, splitSentences, type Mode, type RewriteResult } from "@/lib/rewriter";
+import { rewrite, splitSentences, type DiffPart, type Mode, type RewriteResult } from "@/lib/rewriter";
 import { ToolFrame, PrimaryAction, Field } from "@/components/Layout";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
 
 const SAMPLE = "Due to the fact that we have not received the signed documents, payment will not be processed until such time as they are received by our office.";
+const CHAR_LIMIT = 20000;
 
-/** The rewriting workbench: type a sentence, pick a register, rewrite it.
+/** One run over the pasted text: every sentence is rewritten in the chosen register. */
+type Run = {
+  mode: Mode;
+  output: string;
+  changed: boolean;
+  wordsBefore: number;
+  wordsAfter: number;
+  /** Word-level changes of the lead sentence (single-sentence input only). */
+  diff: DiffPart[];
+  protectedSpans: string[];
+  why: string;
+  multi: boolean;
+  sentence: string;
+};
+
+function words(s: string): number {
+  const t = s.trim();
+  return t ? t.split(/\s+/).length : 0;
+}
+
+function runRewrite(text: string, mode: Mode): Run {
+  const sentences = splitSentences(text);
+  const results: RewriteResult[] = sentences.map((s) => rewrite(s, mode));
+  const output = results
+    .map((r) => r.output.trim())
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+  const multi = results.length > 1;
+  const lead = results[0];
+  const seen = new Set<string>();
+  const protectedSpans: string[] = [];
+  for (const r of results) {
+    for (const span of r.protectedSpans) {
+      if (!seen.has(span)) {
+        seen.add(span);
+        protectedSpans.push(span);
+      }
+    }
+  }
+  return {
+    mode,
+    output,
+    changed: results.some((r) => r.changed),
+    wordsBefore: words(text),
+    wordsAfter: words(output),
+    diff: multi || !lead ? [] : lead.diff,
+    protectedSpans,
+    why: multi || !lead ? "" : lead.why,
+    multi,
+    sentence: sentences[0] ?? text.trim(),
+  };
+}
+
+/** The rewriting workbench: paste a sentence (or a whole paragraph), pick a register, rewrite it.
  * Everything runs locally in the browser; nothing is uploaded. */
 export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
   const [text, setText] = useState("");
   const [mode, setMode] = useState<Mode>("concise");
-  const [result, setResult] = useState<RewriteResult | null>(null);
+  const [result, setResult] = useState<Run | null>(null);
   const [applied, setApplied] = useState<Set<number>>(new Set());
   const [hint, setHint] = useState("");
   const [copied, setCopied] = useState(false);
-  const [overflow, setOverflow] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  const sentence = useMemo(() => {
-    const trimmed = text.trim();
-    if (!trimmed) return "";
-    const parts = splitSentences(trimmed);
-    return parts[0] ?? trimmed;
-  }, [text]);
-  const multiSentence = splitSentences(text.trim()).length > 1;
-  const nonEnglish = text.trim().length > 0 && !/[A-Za-z]/.test(text.trim());
-  const tooLong = text.length > 20000;
-  const ready = sentence.length > 0 && !tooLong;
+  const typed = text.trim().length > 0;
+  const nonEnglish = typed && !/[A-Za-z]/.test(text);
+  const tooLong = text.length > CHAR_LIMIT;
+  const ready = typed && !tooLong;
 
   const candidates = useMemo(() => {
-    if (!result) return [] as { mode: Mode; output: string }[];
+    if (!result || result.multi) return [] as { mode: Mode; output: string }[];
     const out: { mode: Mode; output: string }[] = [];
     for (const other of ["concise", "plain", "formal"] as Mode[]) {
       if (other === result.mode) continue;
-      const r = rewrite(sentence, other);
+      const r = rewrite(result.sentence, other);
       if (r.changed && r.output !== result.output) out.push({ mode: other, output: r.output });
     }
     return out;
-  }, [result, sentence]);
+  }, [result]);
 
   /** The lead wording with each suggestion applied or reverted. */
   const leadOutput = useMemo(() => {
     if (!result) return "";
-    if (applied.size === 0) return result.output;
+    if (result.multi || applied.size === 0) return result.output;
     const pieces: string[] = [];
     result.diff.forEach((part, i) => {
       if (part.type === "same") pieces.push(part.text);
@@ -67,14 +115,14 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
   }
 
   function run() {
-    if (!text.trim()) {
+    if (!typed) {
       setHint(formatMessage(t.rewriteNotReadyHint, {}));
       return;
     }
     if (tooLong) return;
     track("task_start", { capability: "sentence-rewriter" });
     try {
-      const r = rewrite(sentence, mode);
+      const r = runRewrite(text, mode);
       setResult(r);
       setApplied(new Set());
       setHint("");
@@ -114,10 +162,11 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
 
   function download() {
     if (!result) return;
+    const original = text.replace(/\s*[\r\n]+\s*/g, " ").replace(/\s+/g, " ").trim();
     const lines = [
       t.exportHeading,
       "",
-      `${t.exportOriginal}: ${sentence}`,
+      `${t.exportOriginal}: ${original}`,
       `${formatMessage(t.exportRewritten, { mode })}: ${leadOutput}`,
       ...candidates.map((c) => `${formatMessage(t.exportAlternative, { mode: c.mode })}: ${c.output}`),
       "",
@@ -143,8 +192,8 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
           rows={3}
           aria-label={t.inputLabel}
         />
-        {text.trim() ? (
-          <span className="rw-count">{formatMessage(t.wordCount, { words: String(text.trim().split(/\s+/).length) })}</span>
+        {typed ? (
+          <span className="rw-count">{formatMessage(t.wordCount, { words: String(words(text)) })}</span>
         ) : (
           <span className="rw-hint">{t.inputHint}</span>
         )}
@@ -176,14 +225,7 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
 
   const resultPanel = (
     <div ref={resultRef} className="rw-result" data-tool-result>
-      {overflow ? (
-        <p className="rw-error" role="alert">{t.charLimitError}</p>
-      ) : null}
-      {!result ? (
-        overflow ? null : (
-          <p className="rw-empty">{t.resultWaiting}</p>
-        )
-      ) : (
+      {!result ? null : (
         <>
           <p className="rw-result-label">{t.resultLabel}</p>
           <p className="rw-output" data-tool-output lang="en">{leadOutput}</p>
@@ -192,7 +234,7 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
               ? formatMessage(t.wordChange, { before: String(result.wordsBefore), after: String(result.wordsAfter) })
               : t.noRewriteNotice}
           </p>
-          {result.changed ? (
+          {result.changed && !result.multi ? (
             <>
               <p className="rw-why">{result.why}</p>
               <div className="rw-diff" role="group" aria-label={t.diffChangedLabel}>
@@ -206,7 +248,7 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
                   ),
                 )}
               </div>
-              {result.diff.some((p, i) => p.type === "changed") ? (
+              {result.diff.some((p) => p.type === "changed") ? (
                 <div className="rw-suggestions">
                   <p className="rw-side-label">{t.suggestionsLabel}</p>
                   <ul>
@@ -259,7 +301,7 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
                       className="rw-quiet"
                       onClick={() => {
                         setMode(c.mode);
-                        setResult(rewrite(sentence, c.mode));
+                        setResult(runRewrite(text, c.mode));
                         setApplied(new Set());
                       }}
                     >
@@ -288,7 +330,6 @@ export function RewriterTool({ t, id }: { t: UiStrings; id: string }) {
       data-shipsite-manual-tasks=""
     >
       <ToolFrame id={id} label={t.toolLabel} input={input} result={result ? resultPanel : null} />
-      {multiSentence && text.trim() ? <p className="rw-note">{t.oneSentenceNotice}</p> : null}
       {nonEnglish ? <p className="rw-note">{t.notEnglishNotice}</p> : null}
     </div>
   );

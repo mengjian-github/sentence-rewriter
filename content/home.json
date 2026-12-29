@@ -76,8 +76,8 @@
     },
     {
       "id": "examples",
-      "title": "Concise sentence examples",
-      "body": "Three worked examples of the kind of change the rules make. In each one the facts, the negation and the modal strength survive untouched.",
+      "title": "Sentence rewrite examples",
+      "body": "Four worked examples across the three registers. In each one the facts, the negation and the modal strength survive untouched.",
       "table": {
         "caption": "Original sentence, rewritten",
         "columns": [
@@ -101,29 +101,20 @@
           {
             "cells": [
               "We are unable to accept the offer at this point in time.",
-              "We cannot accept the offer right now.",
-              "Formal phrasing becomes plain wording; the refusal itself is preserved."
+              "We are unable to accept the offer now.",
+              "Formal phrasing becomes plainer wording; the refusal itself is preserved."
             ],
             "status": "working",
             "recordKey": "ex-unable-offer"
           },
           {
             "cells": [
-              "The workshop costs $25.50 and it might be moved to June.",
-              "The workshop costs $25.50, but it might be moved to June.",
-              "Only the joining word changes; the price and the *might* stay exactly as written."
+              "We are in receipt of your payment.",
+              "We received your payment.",
+              "Bureaucratic boilerplate becomes everyday wording; nothing else changes."
             ],
             "status": "working",
-            "recordKey": "ex-workshop-price"
-          },
-          {
-            "cells": [
-              "The memo said \"submit by noon\" and half the team missed it.",
-              "The memo said \"submit by noon\", but half the team missed it.",
-              "The quoted instruction is protected text; the wording around it changes."
-            ],
-            "status": "working",
-            "recordKey": "ex-quote-memo"
+            "recordKey": "ex-receipt-payment"
           },
           {
             "cells": [

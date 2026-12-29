@@ -1,6 +1,6 @@
 /* Inner pages and document layout for Sentence Rewriter. Tokens come from recipe-styles.ts. */
 .doc-main { background: var(--background); color: var(--text); }
-.doc-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.doc-wrap { inline-size: 100%; max-inline-size: var(--ss-feature); margin-inline: auto; }
 
 .doc-hero { background: var(--brand-stage); color: #F3F0EA; padding: 56px 0 48px; }
 .doc-hero .doc-wrap { display: flex; flex-direction: column; gap: 12px; }
@@ -89,7 +89,6 @@
   .doc-plain-hero { padding: 40px 0 16px; }
   .doc-band { padding: 28px 0 44px; }
   .contact-card { padding: 22px 18px; }
-  .doc-wrap { padding: 0 18px; }
   .doc-sec h2 { font-size: 23px; }
   .doc-body p, .doc-list li, .doc-steps li { font-size: 16px; }
 }
