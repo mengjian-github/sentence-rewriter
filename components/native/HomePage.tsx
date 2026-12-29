@@ -52,16 +52,6 @@ function HowFigure() {
   );
 }
 
-/** What "protected text" looks like: the tokens the rules leave untouched. */
-function ProtectedFigure() {
-  return (
-    <figure className="how-figure">
-      <img src="/images/protected-anchors.png" alt="A sentence where a name, a quoted price and a date are highlighted as protected text that passes through unchanged." width={1200} height={420} loading="lazy" />
-      <figcaption>Names, quoted text, numbers and dates stay exactly as written.</figcaption>
-    </figure>
-  );
-}
-
 function sectionChildren(s: SectionCopy) {
   const children: React.ReactNode[] = [];
   if (s.body) children.push(<p key="body">{renderCopy(s.body)}</p>);
@@ -74,7 +64,9 @@ export function HomePage() {
   const sections = (home.sections as SectionCopy[]).filter((s) => s.id !== "tool");
   const tool = (home.sections as SectionCopy[]).find((s) => s.id === "tool");
   const closing = sections.find((s) => s.id === "closing");
-  const rest = sections.filter((s) => s.id !== "closing");
+  const depthIds = ["protected-text", "modes", "limitations", "troubleshooting", "before-you-send", "who-it-is-for"];
+  const depth = sections.filter((s) => depthIds.includes(s.id ?? ""));
+  const rest = sections.filter((s) => s.id !== "closing" && !depthIds.includes(s.id ?? ""));
   const faq = (home.faq as { question: string; answer: string }[]) ?? [];
   const cta = home.ctas?.find((c: { primary?: boolean }) => c.primary) ?? home.ctas?.[0];
   const examples = tool?.steps?.length ? (
@@ -106,9 +98,26 @@ export function HomePage() {
           >
             {sectionChildren(s)}
             {s.id === "how-it-works-summary" ? <HowFigure /> : null}
-            {s.id === "protected-text" ? <ProtectedFigure /> : null}
           </Section>
         ))}
+
+        {depth.length ? (
+          <details className="rw-depth">
+            <summary>Rules, limits and fixes — the fine print in one place</summary>
+            <p className="rw-depth-hint">
+              Each block below answers one question in depth. For a rewrite that changed your meaning, the{" "}
+              <a href="/support/">support page</a> and the <a href="#faq">questions below</a> carry the same guidance.
+            </p>
+            {depth.map((s, index) => (
+              <details className="rw-depth-item" key={s.id}>
+                <summary>{stripMd(s.title)}</summary>
+                <Section id={s.id} title={s.title} lead={s.lead ? stripMd(s.lead) : undefined} band={false} level={3}>
+                  {sectionChildren(s)}
+                </Section>
+              </details>
+            ))}
+          </details>
+        ) : null}
 
         {faq.length ? (
           <Section id="faq" title={faqHeading(faq)}>

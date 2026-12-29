@@ -82,7 +82,8 @@
 .rw-quiet:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
 .rw-root .ss-action { margin-top: 2px; }
-.rw-root .ss-action .ss-primary { inline-size: 100%; min-height: 52px; font-size: 17px; }
+.rw-root .ss-action .ss-primary.rw-ready { inline-size: 100%; min-height: 52px; font-size: 17px; }
+.rw-root .ss-action .ss-primary.rw-notready { inline-size: auto; align-self: center; min-inline-size: 220px; min-height: 52px; font-size: 17px; }
 .rw-notready.ss-primary[aria-disabled="true"] { cursor: pointer; }
 
 .rw-privacy { margin: 0; font-size: 14px; color: var(--muted); }
