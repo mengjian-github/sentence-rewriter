@@ -1,0 +1,56 @@
+{
+  "title": "Privacy Policy — Sentence Rewriter",
+  "description": "Sentence Rewriter runs entirely in your browser. Your text is never uploaded, stored or shared. Here is exactly what does and does not happen.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the rewriter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "The short version",
+      "body": "The [sentence rewriter](/) runs entirely in your browser. The text you paste never leaves your device: it is not transmitted, not stored and never seen by us."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the tool works, and why that matters",
+      "body": "Rewrites are produced by local rules that run on your device, not by a server. When you shorten a sentence into a plain sentence, or compare a word level diff between your original and a suggestion, that comparison is computed on your machine. Because every edit happens locally, there is no moment when your text could reach us."
+    },
+    {
+      "id": "what-we-collect",
+      "title": "What we do not collect",
+      "body": "There are no accounts and nothing to sign up for. We do not record sessions in the editor, we do not store the sentences you paste, and we do not sell data — there is no data to sell."
+    },
+    {
+      "id": "server-logs",
+      "title": "Website hosting",
+      "body": "The site is served through Cloudflare, which keeps routine request logs (for example, the time a page was fetched and the browser type) to deliver pages and stop abuse. These logs contain the pages you visit, not your text."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If this policy changes, the new version appears on this page with a revised date. If you have a privacy question or a deletion request, write to us through the [contact form](/contact/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://sentencerewriter.org/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sentence Rewriter",
+      "url": "https://sentencerewriter.org/"
+    }
+  }
+}

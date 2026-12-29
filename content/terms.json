@@ -1,0 +1,51 @@
+{
+  "title": "Terms of Use — Sentence Rewriter",
+  "description": "Plain terms for using Sentence Rewriter: the tool is free, needs no account, and your text stays on your own device. Read the full terms here.",
+  "h1": "Terms of Use",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the rewriter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "Sentence Rewriter is free and needs no account. You may use it for any lawful purpose — school work, business writing, editing your own drafts. You may not use it to break the law or to attack the site."
+    },
+    {
+      "id": "your-text",
+      "title": "Your text stays yours",
+      "body": "Everything you type or paste is processed on your own device under [our privacy policy](/privacy/), so we hold no copies and claim no rights over it. Rewrites are suggestions: you are responsible for the final wording you publish or send."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as is. Rules-based rewriting has real limits: suggestions can miss a nuance, and some sentences get no safe alternative at all. Check every suggestion against your own meaning before you use it, especially in contracts, legal or medical writing. We do not guarantee uninterrupted availability."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the fullest extent the law allows, we are not liable for any loss that results from using the tool or from relying on a rewrite. If any part of these terms is unenforceable, the rest still applies."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "We may update these terms; the current version always lives on this page. Questions go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "url": "https://sentencerewriter.org/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sentence Rewriter",
+      "url": "https://sentencerewriter.org/"
+    }
+  }
+}

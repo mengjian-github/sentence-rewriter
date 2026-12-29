@@ -1,0 +1,41 @@
+{
+  "title": "Contact Sentence Rewriter",
+  "description": "Write to Sentence Rewriter about a wrong rewrite, a missing feature, or a privacy request. Use the message form on this page.",
+  "h1": "Contact Sentence Rewriter",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "See what to include",
+      "href": "/support/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-to-us",
+      "title": "Write to us",
+      "body": "The message form on this page is the way to reach the site. Tell us what you were doing and what went wrong: a rewrite that changed your meaning, a sentence the tool refused to touch, or a feature you kept looking for."
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include with your message",
+      "body": "Your sentence and the suggestion you expected. If your message is about privacy or deletion, say that in the first line: the answer is short, because nothing about your text is stored on our side to delete. Include the browser you use if the problem is technical."
+    },
+    {
+      "id": "what-we-cannot-do",
+      "title": "What we cannot help with",
+      "body": "We cannot ghostwrite or polish text for you, adjudicate academic rules, or take requests for other people's copyrighted text."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Sentence Rewriter",
+    "url": "https://sentencerewriter.org/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sentence Rewriter",
+      "url": "https://sentencerewriter.org/"
+    }
+  }
+}

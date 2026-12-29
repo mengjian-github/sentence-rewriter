@@ -1,0 +1,51 @@
+{
+  "title": "Support — Sentence Rewriter",
+  "description": "Help with the sentence rephraser: a rewrite that changed your meaning, a missing feature, or an export problem — here is what to send us.",
+  "h1": "Support",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Open the rewriter",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What you can write to us about",
+      "body": "Tell us when a rewrite is wrong, when a sentence gets no suggestion you expected, or when a feature you need is missing. A sentence rephraser built on fixed rules has honest limits: it trims redundant phrases and simplifies syntax, but it will not invent alternatives when no safe change exists."
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "For a wrong or confusing result, paste the original sentence, the suggestion you got, and the meaning you wanted to keep — that last part matters most, because it is how we know the rule failed. For a bug, also tell us your browser and whether the word level diff highlighted the right words."
+    },
+    {
+      "id": "self-help",
+      "title": "Quick answers before you write",
+      "body": "Three things fix most reports. First, undo changes with the undo control if a suggestion went the wrong way; every applied edit can be reverted individually. Second, if a sentence with quotes, names or amounts gets no suggestion, that is by design: protected text is left alone. Third, the export produces a plain .txt file — if formatting is missing, that is expected, not a bug."
+    },
+    {
+      "id": "not-support",
+      "title": "What we cannot help with",
+      "body": "We cannot write or polish your text for you, check grammar beyond what the tool shows, or advise on legal, medical or academic rules. Suggestions are starting points; the judgment is yours."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Support",
+    "url": "https://sentencerewriter.org/support/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sentence Rewriter",
+      "url": "https://sentencerewriter.org/"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Sentence Rewriter",
+  "short_name": "Sentence Rewriter",
+  "description": "Rewrite one English sentence in your browser — concise, plain or formal, with names, numbers and quotes protected. Free, no sign-up, nothing uploaded.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3f0ea",
+  "theme_color": "#f3f0ea",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
