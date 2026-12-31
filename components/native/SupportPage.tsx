@@ -49,6 +49,9 @@ export function SupportPage() {
               <p>Send the sentence you are working on and what you expected to see. A person reads every message.</p>
               <a className="doc-btn" href="/contact/">Contact support</a>
               <a className="doc-btn doc-btn-quiet" href="/#tool">Open the sentence rewriter</a>
+              <a className="doc-btn doc-btn-quiet" href="/sentence-checker-chatgpt/">
+                ChatGPT-style sentence check
+              </a>
             </aside>
           </div>
         </div>

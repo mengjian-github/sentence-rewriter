@@ -196,6 +196,17 @@
       "copyContractRef": "copy:aaacdbf2877006eef52b86f5db13ddae8d881a75ca45c8251ab4019526affa0f",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/sentence-checker-chatgpt/",
+      "contentKey": "sentence-checker-chatgpt",
+      "role": "tool_adjacent",
+      "title": "ChatGPT-Style Sentence Checker Without Sending Text",
+      "description": "Looking for a ChatGPT sentence checker? See how this browser-local rewriter checks a sentence, what it protects, and what ChatGPT adds — nothing uploaded.",
+      "index": true,
+      "navLabel": "ChatGPT-Style Check",
+      "lastModified": "2026-12-31",
+      "canonical": "/sentence-checker-chatgpt/"
     }
   ],
   "nav": [
@@ -206,6 +217,10 @@
     {
       "label": "Guide",
       "href": "/guide/"
+    },
+    {
+      "label": "ChatGPT-Style Check",
+      "href": "/sentence-checker-chatgpt/"
     },
     {
       "label": "Support",
@@ -1219,6 +1234,10 @@
         {
           "label": "Sentence Rewriter",
           "href": "/"
+        },
+        {
+          "label": "ChatGPT-Style Check",
+          "href": "/sentence-checker-chatgpt/"
         },
         {
           "label": "Support",

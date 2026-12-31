@@ -63,7 +63,8 @@ export function GuidePage() {
             ))}
             <p>
               Ready to try it? <a href="/#tool">Open the sentence rewriter</a> — it runs in your browser and nothing is
-              uploaded. A rewrite that changed your meaning goes to the <a href="/support/">support page</a>.
+              uploaded. A rewrite that changed your meaning goes to the <a href="/support/">support page</a>. Looking for a
+              ChatGPT-style check? See <a href="/sentence-checker-chatgpt/">what this sentence checker does and where ChatGPT differs</a>.
             </p>
           </div>
         </div>

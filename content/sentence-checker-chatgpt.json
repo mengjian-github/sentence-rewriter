@@ -1,0 +1,138 @@
+{
+  "title": "ChatGPT-Style Sentence Checker Without Sending Text",
+  "description": "Looking for a ChatGPT sentence checker? See how this browser-local rewriter checks a sentence, what it protects, and what ChatGPT adds — nothing uploaded.",
+  "h1": "What This Sentence Checker Does — and Where ChatGPT Differs",
+  "heroText": "Looking for a sentence checker ChatGPT can stand in for? This page gives you a different kind of check: a rule-based sentence rewriter that works word by word in your browser. Paste one sentence, choose Concise, Plain or Formal, and compare a checked result with your original. There is no account, no prompt box and nothing uploaded. It is not a language model, and this independent tool has no affiliation with ChatGPT or OpenAI. The worked example below uses the real Concise mode check, then shows what the check protects, how the diff works and where a chat model still has the advantage.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-this-is",
+      "title": "A rule-based sentence checker, not a chatbot",
+      "body": "A sentence checker ChatGPT users often expect is a conversational model that reads a sentence and explains what it would change. This page does not imitate that conversation. It is a deterministic rewriter: you paste one sentence, the engine matches known wordy patterns and rewrites it word by word in your browser. There is no language model, no prompt, no account and no upload. The [sentence rewriter](/#tool) on the home page runs the same engine; this page frames the same check for people who searched for a ChatGPT sentence checker.\n\nBecause the work happens locally, the page can show exactly which words changed and keep protected fragments in place. It cannot invent a new argument, ask a follow-up question or judge a tone it has no context for. Those are chat-model strengths, not rule-engine strengths. Being clear about the difference is the point of this page: you get a fast check you can audit, and you know when to reach for a different tool.\n\nThis is an independent tool with no affiliation to ChatGPT or OpenAI. The comparison below is about how the check works, not about copying a chat interface. If you want the full rule list and limits, the [guide](/guide/) covers them in detail."
+    },
+    {
+      "id": "worked-example",
+      "title": "The Concise check on a real sentence",
+      "body": "Put this sentence into the editor, including the comma and the final period:\n\n“Due to the fact that Maya cannot attend, we will postpone the call until May 12.”\n\nRun Concise. The checked result begins:\n\n“Because Maya cannot attend, we will postpone the call until May 12.”\n\nThe opening phrase is replaced, but the check is not only about shortening. Maya is still the person who cannot attend. The negation cannot is intact, so the sentence still says she will not be there. The date May 12 is unchanged. Before using any result, compare that whole line with your original, not just the first word.\n\nThis worked example is the sentence checker ChatGPT comparison in miniature: one sentence, one mode, three protected details. Paste it into the tool on this page, run the same mode, and check the output against the live result. If the live tool shows a different complete sentence, trust the live result and treat the line above as the expected behavior to investigate. That is why the worked example is editable: change one protected item at a time, rerun the check and see whether the output still holds.\n\nThe same discipline works for your own sentence. Read the first result with your original side by side, check the protected items, and only then decide whether the new wording is better. A rewrite that saves a word but makes the date ambiguous is not an improvement.",
+      "items": [
+        {
+          "title": "What changed",
+          "body": "The wordy opening is replaced by Because. The rest of the message — who cannot attend, what will be postponed and the date — remains in the same relationship."
+        },
+        {
+          "title": "What was checked",
+          "body": "The name Maya, the negation cannot and the date May 12 are the three items to compare first. A shortening that drops or moves any of them is not a safe edit."
+        },
+        {
+          "title": "If the result looks off",
+          "body": "If the input changes, the old result and its download control clear, so save a version first. If applying only the opening change produces a joined word such as BecauseMaya, rerun from the original sentence and use the complete result, then check the joining space. For a broken link or a result you cannot explain, send a short made-up example through [support](/support/)."
+        }
+      ]
+    },
+    {
+      "id": "what-the-check-protects",
+      "title": "What the check protects",
+      "body": "Protection is the part that makes a local check worth trusting. The engine treats the following fragments as fixed while it rewrites the surrounding words. Read the list as a checklist for your own review: if a result changes something on this list, treat it as a reason to stop rather than a clever rewrite. Every item on this list is a reason a sentence checker ChatGPT users can audit is different from a fluent rewrite.",
+      "items": [
+        {
+          "title": "Names",
+          "body": "A person, company or product name should appear with the same spelling and in the same role. In the worked example, Maya stays the subject who cannot attend. If the result moves a name next to a different action, the spelling may be right while the meaning is not."
+        },
+        {
+          "title": "Negation",
+          "body": "Words such as cannot and not reverse meaning. Keep the negative attached to the same action; losing it can turn a refusal into an agreement. With two verbs in one sentence, check which verb the negative modifies."
+        },
+        {
+          "title": "Modal strength",
+          "body": "May and must do not mean the same thing. May leaves a decision open; must commits someone. The check protects that strength rather than swapping one for the other, because a small word can change who has to act."
+        },
+        {
+          "title": "Quantities and prices",
+          "body": "A figure such as $25.50 keeps its digits, decimal and currency symbol. Check the unit and the item it belongs to as well; a price can survive while an editor moves it beside the wrong service."
+        },
+        {
+          "title": "Dates",
+          "body": "May 12, 12 May and a spelled-out weekday are treated as fixed details. A shorter sentence that moves a date to a different event is not a safe rewrite."
+        },
+        {
+          "title": "Quoted text",
+          "body": "Words inside quotation marks are left alone. If a quotation contains a phrase the rewriter would normally shorten, the protected quote wins. Check the opening and closing marks as well as the words between them."
+        },
+        {
+          "title": "URLs and citations",
+          "body": "Web addresses, email addresses, document identifiers and citations stay as written. Edit the sentence around them, then restore the exact reference in your own document. A space can appear inside a domain in a downloaded copy, so compare the link character by character."
+        }
+      ]
+    },
+    {
+      "id": "diff-and-controls",
+      "title": "Word-level diff, one change at a time",
+      "body": "The result is shown as a word-level diff against your original, so you can see the exact words replaced, removed or kept. A diff is more useful than a clean rewrite because it lets you audit the check instead of trusting a black box. The word-level diff is where a sentence checker ChatGPT users can inspect earns trust. You decide whether the new wording is better; the diff shows you what the check did.\n\nEach suggested change is a separate decision. Apply one because it tightens the opening, revert another because it changes a phrase you wanted to keep, then copy the sentence you actually want. The controls are designed for that kind of line-by-line review.",
+      "items": [
+        {
+          "title": "Apply or revert one change",
+          "body": "Each suggested change can be applied or reverted on its own. If you like the new opening but not a later edit, keep one and revert the other. Reverting a change restores the original words for that spot."
+        },
+        {
+          "title": "Undo all at once",
+          "body": "A single undo returns the result to the state before the suggestions were applied. That is faster than reversing changes one by one when a mode changes more than you wanted."
+        },
+        {
+          "title": "Copy and export",
+          "body": "Copy the finished sentence to the clipboard, or export it as a TXT file for a record of the exact wording you sent. Copy after the final apply or revert, not before."
+        },
+        {
+          "title": "Stale results",
+          "body": "If you edit the input, the previous result is cleared. Rerunning the check against the new sentence prevents an old diff from being applied to new text."
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": "Three modes, and an honest empty result",
+      "body": "Choose a register based on the problem you hear in the sentence, not on a promise that one mode is always better. The first result is what you compare; individual changes are optional after that. A mode is a direction, not a guarantee that every sentence has a shorter or more formal version. The three modes are the same directions a sentence checker ChatGPT users would ask for, limited to safe edits.",
+      "items": [
+        {
+          "title": "Concise",
+          "body": "Shortens wordy openings and tightens phrasing without dropping protected facts. The Maya example above uses this mode, replacing a long opening with Because while keeping the name, the negative and the date."
+        },
+        {
+          "title": "Plain",
+          "body": "Replaces administrative or formal phrasing with everyday wording. It is for a sentence that sounds stiff or distant to the reader. The result should still say the same thing, not a simpler version of a different claim."
+        },
+        {
+          "title": "Formal",
+          "body": "Raises the register where the situation calls for it, such as a request to an outside office. It may add words rather than remove them, and it should not turn a clear request into a vague one."
+        },
+        {
+          "title": "No safe edit",
+          "body": "When the engine finds no safe wording to offer, the tool shows no alternative instead of inventing one. The sentence you pasted remains the result, and that is an honest answer rather than a failure. If you need a more open-ended rewrite, that is a chat-model task."
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-difference",
+      "title": "What ChatGPT adds — and what it costs",
+      "body": "A sentence checker ChatGPT users may reach for can do things this page does not. A language model can reason about meaning and tone in the open: whether a line sounds passive-aggressive, whether a request is too direct for the reader, what a paragraph is trying to achieve, or how a sentence would land in a different context. It can ask a clarifying question, offer several tones and explain the judgment behind each. That is open-ended editorial reasoning, and a rule engine does not attempt it.\n\nThe trade-off is where the text goes. Using a chat model means sending the sentence to a service, usually inside a conversation or prompt, and accepting whatever the service does with it. This page keeps the sentence in your browser, needs no account and uploads nothing. The local check is narrower, but it is narrower on purpose: it protects fixed facts, shows the diff and returns an honest empty result when no safe edit exists.\n\nUse the two for different jobs. Reach for a chat model when you need to think through intent, audience or tone. Use this page when you already know the sentence and want a checked rewrite that will not quietly change a name, a negative, a price or a date. The comparison is not a contest; it is a division of labor between open-ended judgment and a fixed, auditable check."
+    },
+    {
+      "id": "check-now",
+      "title": "Check your sentence now",
+      "body": "The worked example above is the same check you can run here. Paste your sentence into the rewriter on this page, choose Concise, Plain or Formal, and read the diff before you send the sentence. If the result keeps your names, negatives, numbers and dates, apply the changes you want, copy the sentence and keep the TXT export if you need a record.\n\nIf the tool offers no alternative, do not force one; keep your original or use a chat model for the open-ended judgment this page does not provide. A checked sentence is not a guarantee that every reader will like it. It is a guarantee that you have seen the changes and the protected details stayed where they belong. That is the right last step before an email, a report or a submission goes out."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this an AI detector?",
+      "answer": "No. It does not score whether text was written by AI, and it does not try to help text evade a detector. It checks wording and protects fixed details in a single sentence."
+    },
+    {
+      "question": "Does it check languages other than English?",
+      "answer": "The rule library matches English phrasing. Text in another language is returned unchanged rather than guessed at, because the patterns do not apply."
+    },
+    {
+      "question": "Can I treat the result as a final legal or official wording?",
+      "answer": "Treat it as a draft. Keep the original and compare any result with the approved source; the tool does not guarantee that a changed sentence carries the same legal meaning."
+    }
+  ]
+}
