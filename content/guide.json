@@ -3,56 +3,56 @@
   "h1": "How the sentence rewriter works — rules, modes and limits",
   "title": "Guide — Sentence Rewriter",
   "description": "The full detail behind the rewriter: what it protects, how each mode works, its limits, and fixes for results that read wrong.",
-  "heroText": "Everything on this page is detail for people who want to check how the tool decides. The tool itself and the short version live on the home page.",
+  "heroText": "Choose a register, compare the first result with your original and inspect the saved text before you send it. These examples use the [sentence rewriter](/#tool) with a meeting request, a payment acknowledgement and a deadline. They also show where a link or a space can break.",
   "lastUpdated": "2026-12-29",
   "sections": [
     {
       "id": "protected-text",
       "title": "What counts as protected text",
-      "body": "Some parts of a sentence carry facts that a rewrite must never touch. The rules treat these as protected text and leave them byte for byte identical in every alternative.",
+      "body": "Start with a sentence you can check against the original. The rewriter highlights some details under What stays untouched. Read that list as a prompt to check the result. A name can be grouped with the word that follows it, and an address can be split at punctuation. Keep a copy of the full sentence outside the editor.",
       "items": [
         {
           "title": "Names",
-          "body": "Maya, Dr. Okafor, ACME Ltd: names are matched and passed through, because a rewritten sentence that lost or altered a name is worse than no rewrite at all."
+          "body": "Compare the spelling with the original and check who performs each action. In the example below, the list groups Maya with cannot. The rewritten sentence still has Maya as the person who cannot attend. That relationship matters as much as the spelling."
         },
         {
           "title": "Negation",
-          "body": "A *not*, *never* or *cannot* is a fact, not filler. The rules never drop or flip one, so \"we cannot accept\" stays a refusal in every wording."
+          "body": "Mark the words that rule something out. In Maya cannot attend, losing the last three letters of cannot would reverse the message. When two actions appear in a sentence, check which one the negative belongs to before you reuse the result."
         },
         {
           "title": "Modal strength",
-          "body": "Words like *might*, *could* and *must* say how sure something is. A concise sentence that turns *might* into *is* quietly upgrades a guess into a claim, so the modal word survives."
+          "body": "May need to move a review leaves the decision open. Must move it commits the team. Read these words with the verb that follows them, especially if you plan to combine a new opening with the end of a different suggestion."
         },
         {
           "title": "Numbers and prices",
-          "body": "$25.50 stays $25.50. Dates, percentages, quantities and currency amounts are matched exactly, including decimals and currency symbols."
+          "body": "Compare amounts digit by digit. Keep the currency sign with the figure and check the unit and date in the same pass. A price can survive perfectly while an editor accidentally moves it next to the wrong service."
         },
         {
           "title": "Quoted text",
-          "body": "Anything inside quotation marks is somebody else's wording. A rewrite may change the sentence around a quote; it never changes the words inside the quotes."
+          "body": "For a short test, put the words due to the fact that inside straight double quotation marks after the instruction Maya must not change. The example at the end of this guide shows what happens when there is another phrase to shorten outside the quotation. Check the opening and closing marks as well as the words."
         },
         {
-          "title": "URLs and citations",
-          "body": "Links, DOIs, page references and bracketed citations survive untouched, because breaking a URL or a reference destroys the one thing it exists for."
+          "title": "Links and references",
+          "body": "Keep web and email addresses, document identifiers and citations in the original document. Rewrite the surrounding prose separately and insert the exact reference afterwards. A space appeared inside a domain in our test, including in the downloaded file. A protected fragment can end before the address does."
         }
       ]
     },
     {
       "id": "modes",
       "title": "Three registers, one sentence",
-      "body": "The same sentence can be tightened, simplified or formalised, and those are different jobs. Each mode draws on a different set of rewrite rules, and you can compare all three before choosing.",
+      "body": "Wording offers three registers. Choose one based on the problem you hear when you read your draft aloud. Changing the register can change the length in either direction. In each example below the first result is the text under Rewritten sentence, before applying any individual change.",
       "items": [
         {
-          "title": "Concise sentence",
-          "body": "Cuts filler without touching facts: \"due to the fact that\" becomes \"because\", \"at this point in time\" becomes \"now\", doubled words collapse. The test is whether a careful reader gets the same meaning from fewer words."
+          "title": "Concise",
+          "body": "Try this sentence. Due to the fact that Maya cannot attend on Friday, we may need to move the $480 review to 12 May. The first result begins Because Maya cannot attend on Friday. It keeps the rest of the message, including the uncertainty about moving the review. The counter drops from 21 words to 17."
         },
         {
-          "title": "Plain sentence",
-          "body": "Swaps bureaucratic phrases for everyday words: \"We are in receipt of your payment\" becomes \"We received your payment\". The reader should not need to know office boilerplate to follow you."
+          "title": "Plain",
+          "body": "Enter We are in receipt of your payment of $480. Choose Plain and run the rewrite. The result reads We received your payment of $480. The counter drops from nine words to six. The sender still acknowledges money received. Nothing in the sentence says the account has been paid in full."
         },
         {
-          "title": "Formal sentence",
-          "body": "Raises the register for applications and letters: \"I want to ask for an extension\" becomes \"I would like to ask for an extension\". Politeness is added around the request, never over the facts."
+          "title": "Formal",
+          "body": "Enter I want to ask for an extension until 12 May. The Formal result reads I would like to ask for an extension until 12 May. The change adds one word. The writer still needs permission, and the reader can see the requested date without looking elsewhere in the message."
         }
       ]
     },
@@ -79,30 +79,30 @@
         },
         {
           "title": "No guarantee of perfect meaning",
-          "body": "The rules protect names, negation, quantities, modal strength, quotes, links and citations, and that protection is testable. No rewriting tool can promise that every nuance of every sentence survives; read the diff before you accept it."
+          "body": "A result can keep a number or a name and still change how the sentence sounds. Read the complete sentence back to yourself. For contracts, instructions or quotations, compare it with the approved source and retain the original whenever a distinction is uncertain."
         }
       ]
     },
     {
       "id": "troubleshooting",
       "title": "If something looks off",
-      "body": "Most questions that reach us fall into one of these cases.",
+      "body": "Identify the point where the text first differs from what you wanted. The input, the first result, an individual change and a downloaded copy can give you different clues.",
       "items": [
         {
-          "title": "No suggestions appear",
-          "body": "That is the honest empty state at work: the tool found no change that is safe for this sentence. Try another register, or reword the parts you already know are wordy and check again."
+          "title": "The output matches the input",
+          "body": "Try Maya may not move the deadline. In Concise mode the original sentence appeared unchanged with a message explaining that the tool found no safer wording. Keep it if it already expresses the decision. To ask a question about authority, you would need to write a different sentence yourself."
         },
         {
-          "title": "The result vanishes when I edit",
-          "body": "That is deliberate. When the input changes, a stale output would mislead you, so the old result and its export are cleared and you rewrite from the new text."
+          "title": "The result disappears while I type",
+          "body": "Changing the input clears the previous output and its download control. Save any version you want to keep before you correct a date or switch to a different sentence. Once the new text is ready, select Rewrite sentence again. Compare the updated result with your saved version."
         },
         {
-          "title": "Pasted text looks strange",
-          "body": "Only plain text is accepted, and it is rendered safely, so formatting from a word processor is stripped. If curly quotes from another app confuse a pattern, replace them with straight quotes and try again."
+          "title": "Two words have run together",
+          "body": "In the Maya example, the first Concise result begins with Because followed by a space and Maya. Selecting Apply on the individual change produced BecauseMaya. The original input stayed intact. Run the rewrite from that input again and use the first complete result. For a partial edit, replace the opening in your own document and check the joining space."
         },
         {
-          "title": "Nothing is sent anywhere",
-          "body": "Rewriting happens in your browser with no network call, so the tool keeps working even on a flaky connection. If a rewrite is wrong, that is a rule to fix, not a data leak — tell us through the [support page](/support/) with the sentence and the result you expected."
+          "title": "A link breaks across a dot",
+          "body": "Copy the original address from your source. Remove it from the sentence you send through the tool, edit the surrounding words, then restore the address in your own document. If you report the issue through the [support page](/support/), use a made up address and a short example that contains no customer information."
         }
       ]
     },
@@ -140,13 +140,18 @@
         },
         {
           "title": "Students and researchers",
-          "body": "Coursework, abstracts and cover letters where a citation, a statistic or a date must survive the edit exactly. Protected text handling exists largely for this group."
+          "body": "For a research note, leave the citation in your document. Rewrite one claim at a time and check whether it still needs words such as might or appears to. Reattach the reference only after comparing the claim with the source."
         },
         {
           "title": "Non-native English writers",
-          "body": "If English is your second language, the diff shows precisely which word changed and why, so each accepted suggestion quietly teaches a pattern you can reuse without the tool next time."
+          "body": "For writers working in a second language, the explanation beneath a result can help you spot an unfamiliar expression. Read the new phrase in its full sentence before adopting it in another context."
         }
       ]
+    },
+    {
+      "id": "sample-recheck",
+      "title": "Check an edit from the first draft to the saved file",
+      "body": "Open the [sentence rewriter](/#tool) and start with the meeting example from Concise above. This is a manual exercise. Try a sample fills the box with a different message about signed documents and a payment. If you use that button, replace the sample with the meeting sentence before comparing your results with the steps below.\n\nFirst write down the decision the reader needs to make. Maya cannot attend on Friday. A review worth $480 might move to 12 May. Nobody has confirmed the move. If your colleague reads the new email and puts a confirmed event on the calendar, something important has been lost even if every name and number appears in the final text.\n\nSelect Concise and press Rewrite sentence. Read the complete result above Suggested changes. The sentence should begin with Because Maya and include we may need to move. Now cover the original and ask yourself who is unavailable, what might move and when it might happen. Uncover the original and check all three answers. This catches editing mistakes that a word count cannot show.\n\nLook next at Other wordings if it appears. In our example one suggestion changed may need to move into may require to move. The second expression sounds awkward here. Keep the first wording. The extra suggestion gives you something to compare, and you can leave it unused. If the first result already reads naturally, there is no need to select Apply on a smaller change.\n\nChoose Download .txt and open the file in a plain text editor. In this example the first line identifies the tool. Below it you can see a line beginning Original and another beginning Rewritten with the register in parentheses. Find both occurrences of the price and compare the date at the end of each line. For an outgoing email, copy only the sentence following the rewritten label. Copying the entire file would send both drafts and the tool heading to your reader.\n\nTry a second exercise to see how punctuation affects the result. Type the following sentence with the straight quotation marks included. At this point in time, Maya must not change \"due to the fact that\". In Concise mode the first five words become Now. The words inside the quotation remain unchanged. There is still a comma between Now and Maya, and the instruction still includes must not. In this case shortening the opening preserves the instruction.\n\nFor a separate link test, enter Please review https://example.org/report today. The downloaded rewritten line in our test placed a space between the dot and org. The original line still contained the intact address. The same split appeared when the sentence ended at report without a final period. Changing the punctuation at the end would therefore leave the problem inside the address. Use the original line as your reference.\n\nFor a real message that refers to a report, write a sentence such as Please review the report before Friday. Edit the sentence on its own. In your mail editor, select the words the report and attach the original address there. If the recipient needs a plain text link, put the intact address on its own line below the sentence instead. Read the final message in the application you intend to send it from.\n\nFinally, check the words on either side of every change. In the meeting example that means the space before Maya. In the extension request it means the words immediately before 12 May. In the payment example it means the currency sign directly before 480. A short inspection of those boundaries catches missing spaces and misplaced punctuation while you still have both versions open."
     }
   ]
 }

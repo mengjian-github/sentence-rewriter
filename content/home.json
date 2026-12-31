@@ -2,7 +2,7 @@
   "title": "Sentence Rewriter — Free, Private, In Your Browser",
   "description": "Rewrite a sentence into concise, plain or formal wording right in your browser. No sign-up, nothing uploaded — every change is shown word by word and reversible.",
   "h1": "Sentence Rewriter",
-  "heroText": "Paste one sentence and get alternatives in concise, plain and formal wording. This sentence rewriter runs entirely in your browser: nothing you type is uploaded, there is no sign-up, and every change is shown word by word so you can apply it or undo it. The [privacy page](/privacy/) explains exactly what that means.",
+  "heroText": "Paste an English sentence, choose Concise, Plain or Formal and compare the wording. Use the first result. Individual changes can join words, so make partial edits in your own document. This sentence rewriter works in your browser. Leave links and email addresses out of the sample and paste them back separately. See the [privacy page](/privacy/).",
   "ctas": [
     {
       "label": "Rewrite a sentence",
@@ -14,70 +14,70 @@
     {
       "id": "tool",
       "title": "Rewrite one sentence",
-      "body": "Type or paste plain text, one sentence at a time. Every suggestion is shown as a word-level change against your original, and nothing is accepted until you say so.",
+      "body": "Try a sentence with one extra phrase. Read the original and the result together, then decide which changes to keep.",
       "steps": [
         {
-          "title": "A worked example",
-          "body": "Enter: \"Due to the fact that Maya cannot attend, we will postpone the call until May 12.\" In the concise wording you get: \"Because Maya cannot attend, we will postpone the call until May 12.\" Twelve words instead of sixteen, and Maya, the refusal, and the date sit exactly where you left them."
+          "title": "Try Concise",
+          "body": "Paste “Due to the fact that Maya cannot attend, we will postpone the call until May 12.” The result begins “Because Maya cannot attend”."
         },
         {
-          "title": "What the diff shows",
-          "body": "Every edit appears as a word-level diff: the original word struck through, the replacement beside it. Accept one change and reject another, so the result is a mix you judged line by line rather than a block of text you have to trust."
+          "title": "Check the promise",
+          "body": "Maya still cannot attend. The date is still May 12. To compare openings, keep the original beside the first result."
         }
       ]
     },
     {
       "id": "how-it-works-summary",
-      "title": "How the rewriting works",
-      "body": "Every alternative comes from rewrite rules that run on your device, not from a cloud model. The rules follow plain-language practice such as the [U.S. plain language guidelines](https://www.plainlanguage.gov/guidelines/). That is why the tool can show you exactly what changed — and why, when no safe change exists, it says so instead of inventing one.",
+      "title": "How the sentence rewriter chooses an edit",
+      "body": "Start with a sentence you would actually send. Imagine someone waiting for a decision about a shipment. You have written “We have the ability to ship 14 boxes in order to meet the deadline.” Run that through the sentence rewriter in Concise mode. The result is “We can ship 14 boxes to meet the deadline.” The reader can now see the quantity and the action almost immediately. One detail still matters. The word “can” describes capacity. If you need to confirm that the boxes have already left, you need dispatch information and a different sentence. For more ways to make an action easy to find, see the [U.S. plain language guidelines](https://www.plainlanguage.gov/guidelines/).",
       "items": [
         {
-          "title": "Why rules, not a model",
-          "body": "A rule gives the same rewrite for the same sentence every time, so each change can be explained. A language model cannot make that promise, and it would need your text sent to somebody else's server."
+          "title": "Try keeping just one change",
+          "body": "Under that result you will find two suggestions. Copy the first result to a separate document. There, put the original wording back for the first one. You should now have “We have the ability to ship 14 boxes to meet the deadline.” Compare the two endings. If the shorter ending helps but “can” feels too abrupt, keep the longer opening. In this version of the sentence rewriter, applying individual suggestions can remove spaces between words. Make that partial edit in your own document. If words run together after a click, run the original again to restore the first suggestion."
         }
       ],
       "steps": [
         {
-          "title": "Paste your sentence",
-          "body": "No account is created and no file picker stands in the way; the input takes plain text straight from your clipboard. One sentence works best, because each suggestion is judged against that sentence alone."
+          "title": "Paste a line",
+          "body": "Use ordinary text without an address or a link."
         },
         {
-          "title": "Choose a wording",
-          "body": "You get alternatives in three registers: a concise sentence that cuts filler, a plain sentence that swaps formal phrases for everyday words, and a formal sentence for letters and applications. Compare them side by side before you commit to any of them."
+          "title": "Choose a register",
+          "body": "Pick the voice your reader needs and run the check."
         },
         {
-          "title": "Review the word-level diff",
-          "body": "Each change is highlighted against your original. Apply or revert individual suggestions, or undo the whole set, until only the changes you want remain. Undo covers the whole session, so experimenting costs nothing and no accepted edit is ever lost by accident."
+          "title": "Test each change",
+          "body": "Compare the two versions side by side. Keep a copy before trying individual edits."
         },
         {
-          "title": "Keep the result",
-          "body": "Copy the finished sentence to your clipboard or export txt to a file on your device. The exported file contains exactly the wording you accepted, with nothing else added around it."
+          "title": "Save the result",
+          "body": "Read the edited sentence and check the text you copy or download."
         }
       ]
     },
     {
       "id": "when-to-use",
-      "title": "Use it before you hit send",
-      "body": "The job this tool is built for is the sentence that is about to go out and still reads wrong.",
+      "title": "Choose the reader before the register",
+      "body": "A support reply, a shift handover and an application can all contain exactly the same information. The best first edit depends on what you expect the reader to do with it. Before you open the sentence rewriter, finish this thought in your head. “After reading this line, the other person should be able to…” If you cannot finish it, decide on the action first. No change of register will supply a missing decision.",
       "items": [
         {
-          "title": "Emails that run long",
-          "body": "\"Due to the fact that\" becomes \"Because\"; a three-clause opening tightens without losing a name, a date or a promise."
+          "title": "A customer waiting for an answer",
+          "body": "Try “We are unable to accept the offer at this point in time.” Concise mode gives “We are unable to accept the offer now.” Ask what “now” implies. A customer could reasonably take it as an invitation to try again later. If the decision is final, remove that suggestion of a future opening yourself."
         },
         {
-          "title": "Report and paper lines",
-          "body": "Rewrite a sentence into a concise sentence a reviewer can parse in one pass, with citations and figures left exactly as written."
+          "title": "A colleague taking the next shift",
+          "body": "Run “Please commence the review.” in Plain mode. The sentence rewriter gives “Please start the review.” Your colleague might still need the file name and the deadline. Add them yourself, then read the line as someone arriving after your shift. Check whether the instruction makes sense without yesterday’s conversation."
         },
         {
-          "title": "Tone fixes",
-          "body": "Turn a blunt draft line into a formal sentence, or formal boilerplate into a plain sentence a customer understands."
+          "title": "A reader deciding on a request",
+          "body": "Formal mode changes “I want to ask for an extension on the report.” to “I would like to ask for an extension on the report.” The second version softens the approach. Finish the request by stating the new date you can meet and explaining what will be complete by then. Keep the explanation short enough that the date stays visible."
         }
       ]
     },
     {
       "id": "examples",
-      "title": "Sentence rewrite examples",
-      "body": "Four worked examples across the three registers. In each one the facts, the negation and the modal strength survive untouched.",
+      "title": "Compare the same request in three voices",
+      "body": "Look at the sample below, then try switching the mode in the sentence rewriter with your own line. Run it again after each switch. Keep a copy of the first result if you plan to compare all three. For a second test, try “We will commence the trial in order to test the new lamp.” In Plain mode you should see “We will start the trial to test the new lamp.” Here two small changes help the reader find the purpose of the trial. In a technical document you might still need to specify what you are testing, such as brightness after an hour. Add that information only if it belongs to the actual procedure.",
       "table": {
         "caption": "Original sentence, rewritten",
         "columns": [
@@ -131,148 +131,148 @@
     },
     {
       "id": "closing",
-      "title": "Try your own sentence",
-      "body": "Scroll up, paste the sentence you were about to send, and pick the wording that reads best."
+      "title": "Try the line you are about to send",
+      "body": "Choose a mode, look at the changed words and read the sentence once in its original paragraph."
     },
     {
       "id": "protected-text",
-      "title": "What counts as protected text",
-      "body": "Some parts of a sentence carry facts that a rewrite must never touch. The rules treat these as protected text and leave them byte for byte identical in every alternative.",
+      "title": "Check the details that carry the meaning",
+      "body": "Before you use a sentence rewriter on a real message, pick out the details a reader might act on. Keep the original in a second window. After rewriting, point to each detail in the output and say what it means. Comparing just the highlighted words can miss a change in scope. In “Only Dana may approve the order”, for instance, the position of “only” determines who has permission. The following checks take longer to explain than they take to perform.",
       "items": [
         {
-          "title": "Names",
-          "body": "Maya, Dr. Okafor, ACME Ltd: names are matched and passed through, because a rewritten sentence that lost or altered a name is worse than no rewrite at all."
+          "title": "People and responsibilities",
+          "body": "Try “We will commence a test of 12 units with Maya at 09:30.” In Plain mode the sentence rewriter changes “commence” to “start”. Maya, 12 and 09:30 remain in the sample. Read the name beside the verb. There is a difference between starting a test with Maya and asking Maya to start it."
         },
         {
-          "title": "Negation",
-          "body": "A *not*, *never* or *cannot* is a fact, not filler. The rules never drop or flip one, so \"we cannot accept\" stays a refusal in every wording."
+          "title": "A refusal or an exception",
+          "body": "In the first example, find “cannot” before you compare the length of the two versions. A refusal is the main point of that clause. Also look for “unless”, “except” and “only if”. Read a sentence containing one of those expressions twice, once for what happens and once for the exception."
         },
         {
-          "title": "Modal strength",
-          "body": "Words like *might*, *could* and *must* say how sure something is. A concise sentence that turns *might* into *is* quietly upgrades a guess into a claim, so the modal word survives."
+          "title": "What is certain",
+          "body": "Paste “We might commence a test in April.” In Plain mode the output is “We might start a test in April.” It remains a possibility. If your draft promises a test, or says the team must carry it out, keep that distinction. A sentence rewriter cannot know which commitments your team has made."
         },
         {
-          "title": "Numbers and prices",
-          "body": "$25.50 stays $25.50. Dates, percentages, quantities and currency amounts are matched exactly, including decimals and currency symbols."
+          "title": "Dates and quantities",
+          "body": "Read each number with its unit and its qualifier. Check whether 14 is a count, a limit or a target. Pay particular attention to strings containing several periods, such as a release number. Copy identifiers and formatting from the original record if there is any difference."
         },
         {
-          "title": "Quoted text",
-          "body": "Anything inside quotation marks is somebody else's wording. A rewrite may change the sentence around a quote; it never changes the words inside the quotes."
+          "title": "Quoted words",
+          "body": "With Formal selected, enter “We use the term \"use\" in Table 3.” The first “use” becomes “utilize” while the quoted example remains “use”. For an exact quotation, compare the entire passage with your source, including punctuation, before you submit it. Keep lengthy quotations outside the rewrite."
         },
         {
-          "title": "URLs and citations",
-          "body": "Links, DOIs, page references and bracketed citations survive untouched, because breaking a URL or a reference destroys the one thing it exists for."
+          "title": "Email, links and references",
+          "body": "Leave addresses and links out of the input. In a browser test the sentence rewriter inserted a space after the dot inside an email address because the punctuation was read as a sentence break. Work on the surrounding words, restore the exact address from the original and test the link in your finished message."
         }
       ]
     },
     {
       "id": "modes",
-      "title": "Three registers, one sentence",
-      "body": "The same sentence can be tightened, simplified or formalised, and those are different jobs. Each mode draws on a different set of rewrite rules, and you can compare all three before choosing.",
+      "title": "When to pick Concise, Plain or Formal",
+      "body": "Think of each register as a question to ask the sentence rewriter. Could the reader get to the point faster? Would a familiar word help? Should a request sound less direct? A change that answers one question may make another problem worse. If you work in a small team that uses everyday language, “Please start the review” can sound more professional than a longer version full of ceremony.",
       "items": [
         {
-          "title": "Concise sentence",
-          "body": "Cuts filler without touching facts: \"due to the fact that\" becomes \"because\", \"at this point in time\" becomes \"now\", doubled words collapse. The test is whether a careful reader gets the same meaning from fewer words."
+          "title": "Concise for a crowded note",
+          "body": "Use this when an opening phrase makes the reader wait for the action. Try the example with the 14 boxes. Count the decisions the recipient has to make after the edit. If the recipient still has to ask who will send the order or where it will go, restore that context even if it costs a few words."
         },
         {
-          "title": "Plain sentence",
-          "body": "Swaps bureaucratic phrases for everyday words: \"We are in receipt of your payment\" becomes \"We received your payment\". The reader should not need to know office boilerplate to follow you."
+          "title": "Plain for instructions",
+          "body": "A person opening a shared folder for the first time benefits from direct verbs. “We utilize a shared folder” becomes “We use a shared folder.” The sentence rewriter has shortened one verb, but the reader still needs to know where the folder is. Give it a name and add the link afterwards."
         },
         {
-          "title": "Formal sentence",
-          "body": "Raises the register for applications and letters: \"I want to ask for an extension\" becomes \"I would like to ask for an extension\". Politeness is added around the request, never over the facts."
+          "title": "Formal for a little distance",
+          "body": "Try “We will use the hall on May 12.” Formal mode offers “We will utilize the hall on May 12.” The second verb is longer and the meaning here is nearly identical. In a note to a neighbour, the first version may sound better. Keep your original copy when the sentence rewriter offers a change you would prefer to leave out."
         }
       ]
     },
     {
       "id": "limitations",
-      "title": "What this tool honestly does not do",
-      "body": "A local rule engine has real limits, and saying them is more useful than promising a model it does not run.",
+      "title": "Why some sentences stay the same",
+      "body": "The sentence rewriter looks for specific words and phrases in English. It cannot ask what happened before a conversation began. It also cannot tell whether a direct request would sound rude to a particular person. Try a short control sentence before you work on a difficult passage. Then change a single phrase and run it again. That comparison tells you far more about this tool than trying to judge every difference in a full page at once.",
       "items": [
         {
-          "title": "It is a rephraser, not a ghostwriter",
-          "body": "The rules rearrange and replace wording. They do not add arguments, invent examples, or fix an argument that is missing from your draft."
+          "title": "Already direct",
+          "body": "“The latch is blue.” came back unchanged in Plain mode. The sentence has an ordinary verb and a concrete description. If your goal is to help someone find the latch, add a location, such as the inside of the left door. The sentence rewriter has no way to see the door."
         },
         {
-          "title": "Deep restructuring is out of scope",
-          "body": "A long sentence with several dependent clauses may get fewer suggestions than you hoped. Turning a 60-word sentence into three short ones is an editorial job the rules do not attempt."
+          "title": "A rule in another mode",
+          "body": "We tried “We are in receipt of the letter dated April 16.” in Concise mode. The line stayed as written. In Plain mode the shorter example “We are in receipt of your payment.” became “We received your payment.” Try changing modes before you conclude that an expression is unavailable."
         },
         {
-          "title": "English only",
-          "body": "The pattern library matches English phrasing. Pasting text in another language returns your sentence unchanged rather than a guess."
+          "title": "A vague request",
+          "body": "“Please deal with this soon” needs both a task and a deadline. Ask the author whether the next step is to review, approve or forward the document. Then use the sentence rewriter on the new line if a phrase still gets in the way."
         },
         {
-          "title": "Style is still your call",
-          "body": "Every suggestion is optional, and two writers can legitimately want different ones. The tool removes the typing; the judgment about which wording fits your reader stays with you."
+          "title": "An exact quotation",
+          "body": "Leave a quotation, a product code or an official title in its own place. If you are introducing a quotation, run the introductory sentence separately. Restore the quote from the source and check the join, including punctuation and attribution."
         },
         {
-          "title": "No guarantee of perfect meaning",
-          "body": "The rules protect names, negation, quantities, modal strength, quotes, links and citations, and that protection is testable. No rewriting tool can promise that every nuance of every sentence survives; read the diff before you accept it."
+          "title": "Several sentences at once",
+          "body": "The editor can process more than one sentence. In our two-sentence test it changed “utilize” and “commence” in the same run, but the individual edit buttons were absent. Use single sentences for the comparison and apply individual edits yourself in the original document."
         }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "If something looks off",
-      "body": "Most questions that reach us fall into one of these cases.",
+      "title": "If the wording looks wrong",
+      "body": "Keep a copy of the original before experimenting. To diagnose a problem in the sentence rewriter, move from a long example to the shortest one that still shows the issue. Try that example in a fresh input. Check which register is selected and run the tool again. The following symptoms suggest different next steps.",
       "items": [
         {
-          "title": "No suggestions appear",
-          "body": "That is the honest empty state at work: the tool found no change that is safe for this sentence. Try another register, or reword the parts you already know are wordy and check again."
+          "title": "There is no suggested change",
+          "body": "Run “Please commence the review.” in Plain mode. If you get “Please start the review.” the editor is responding. An unchanged line may simply fall outside the current rules. Try a different phrase only if it would help a real reader."
         },
         {
-          "title": "The result vanishes when I edit",
-          "body": "That is deliberate. When the input changes, a stale output would mislead you, so the old result and its export are cleared and you rewrite from the new text."
+          "title": "The output disappeared",
+          "body": "Editing the input clears the previous result. This also removes the download control until you run the next check. Keep any useful draft in your document before you start editing the input again."
         },
         {
-          "title": "Pasted text looks strange",
-          "body": "Only plain text is accepted, and it is rendered safely, so formatting from a word processor is stripped. If curly quotes from another app confuse a pattern, replace them with straight quotes and try again."
+          "title": "The draft is too long",
+          "body": "The sentence rewriter limits input to 20,000 characters. If the editor shows a length warning, reduce the sample to one complete sentence and try again. Keep a copy of the surrounding paragraph so you can check the pronouns and transitions afterwards."
         },
         {
-          "title": "Nothing is sent anywhere",
-          "body": "Rewriting happens in your browser with no network call, so the tool keeps working even on a flaky connection. If a rewrite is wrong, that is a rule to fix, not a data leak — tell us through the [support page](/support/) with the sentence and the result you expected."
+          "title": "One phrase gives the wrong result",
+          "body": "Replace names and other private details with invented examples. Send the short example, selected mode, observed wording and expected result through the [support page](/support/). A straightforward example makes it easier to reproduce the problem while keeping your correspondence private."
         }
       ]
     },
     {
       "id": "before-you-send",
-      "title": "A quick check before you send",
-      "body": "Most sentences that need work are caught in the last two minutes before an email or a submission goes out. These checks catch the ones a spellchecker never flags.",
+      "title": "Check what the recipient will actually read",
+      "body": "The output in the sentence rewriter is a candidate for your document. What matters is the text that reaches the reader. Review the sentence in the destination where it will appear. A short label in a form can lose essential information if you copy a line written for a full email. A sentence that reads well on its own may also repeat the first line of the next paragraph.",
       "items": [
         {
-          "title": "Count the opening words",
-          "body": "If a sentence starts with \"due to the fact that\", \"in order to\" or \"at this point in time\", a concise rewrite shortens it — four words fewer for \"due to the fact that\" or \"at this point in time\", two for \"in order to\" — without losing anything. That is often the single best edit in a paragraph."
+          "title": "Read the beginning and ending",
+          "body": "Look at the first verb and the last date in the sentence. Check that the action still belongs to the right person and takes place at the right time. Then look for words such as “by”, “on” and “after”. A change of one preposition can move the deadline."
         },
         {
-          "title": "Read it aloud once",
-          "body": "A sentence you stumble over aloud usually reads worse on the page. Try the plain wording: everyday words survive a reading-aloud test far better than administrative phrases."
+          "title": "Check the file for missing spaces",
+          "body": "Download the first result before you try individual changes. A manual selection can join words, and those missing spaces will carry through to the file. Check the original and rewritten lines together. Open the file and identify the line you actually want to use. Compare it with the result displayed in the sentence rewriter. When alternatives appear, choose one version before pasting it into your message."
         },
         {
-          "title": "Match the register to the reader",
-          "body": "A client letter and a teammate chat need different formality. Generate the formal wording and the plain wording, then pick the one your reader would write themselves."
+          "title": "Read aloud once",
+          "body": "If the new sentence is hard to say without pausing, find the point where you need a breath. You may be asking the reader to accept two different ideas at once. Separate a request from its background and make each sentence answer one question."
         },
         {
-          "title": "Leave a good sentence alone",
-          "body": "If every alternative reads no better than the original, keep the original. A rewrite is only worth taking when it shortens, clarifies or recalibrates tone; change for its own sake adds risk."
+          "title": "Restore the surrounding text",
+          "body": "Read the preceding sentence, the edited line and the sentence after it. Check that “this”, “it” and “they” still have clear meanings. Add any omitted signature, file name or contact address from the original document."
         }
       ]
     },
     {
       "id": "who-it-is-for",
-      "title": "Who gets the most out of it",
-      "body": "The tool was built around one recurring moment: a sentence is about to go out, and it is not quite right yet.",
+      "title": "A short practice routine for recurring writing tasks",
+      "body": "Keep a few examples of your own writing habits. Each time you use the sentence rewriter, choose one habit to investigate. Write down the original expression, the change you kept and why it helped. After a few examples, use the list to make a first edit yourself. You may discover that one familiar opening accounts for much of the extra wording in your email.",
       "items": [
         {
-          "title": "Professionals writing to clients",
-          "body": "Consultants, accountants, support teams and anyone whose email is part of the product. The formal mode keeps the tone right; the concise mode keeps the reply short enough to be read."
+          "title": "For support replies",
+          "body": "Collect one anonymised example of a refusal and one of a request for information. Check whether the response gives a clear next step in both cases. Keep the shortest wording that still tells the customer what happens next."
         },
         {
-          "title": "Students and researchers",
-          "body": "Coursework, abstracts and cover letters where a citation, a statistic or a date must survive the edit exactly. Protected text handling exists largely for this group."
+          "title": "For study notes",
+          "body": "Write an explanation from memory, then return to your source and check the facts. Use the sentence rewriter for a phrase that sounds awkward in your own explanation. Keep the citation with the claim it supports."
         },
         {
-          "title": "Non-native English writers",
-          "body": "If English is your second language, the diff shows precisely which word changed and why, so each accepted suggestion quietly teaches a pattern you can reuse without the tool next time."
+          "title": "For English practice",
+          "body": "Compare “commence” with “start” and “utilize” with “use”. Write a sentence for a friend and a second one for a report. Read each aloud and decide where the more formal word helps. Save the pair with an explanation in your own words."
         }
       ]
     }
@@ -280,23 +280,23 @@
   "faq": [
     {
       "question": "What if the tool finds no safe rewrite?",
-      "answer": "It tells you so instead of manufacturing alternatives. If every rule-based change would risk the meaning — for example a very short sentence with nothing wordy in it — you get your sentence back unchanged with a short explanation of why no suggestion was made."
+      "answer": "An unchanged sentence means the selected rules found no edit to offer. Try a different register, or keep the line if it already communicates the right action."
     },
     {
       "question": "Can it rewrite a whole paragraph or document?",
-      "answer": "No. This tool rewrites one sentence at a time, which is what lets it show a word-level diff and protect names, numbers and quotes with confidence. For paragraphs, work through the sentences that bother you rather than rewriting the whole passage."
+      "answer": "A short paragraph can be processed in one run. Use one sentence to inspect the word changes. Rerun the original if you see joined words after choosing a single edit."
     },
     {
       "question": "How is this different from AI-based sentence rewriters?",
-      "answer": "Popular tools such as [WordCount's sentence rewriter](https://wordcount.com/sentence-rewriter/) (as of 15 Jul 2026) send your text to a server, where an AI model produces the rewrite. This sentence rewriter runs in your browser and nothing is uploaded: the rewrite rules are deterministic, so every change is checkable in the word-level diff and the tool never invents a rewording it cannot justify."
+      "answer": "The editor applies a set of English phrase rules in your browser. With the same sentence and mode you can repeat an example. For wider rephrasing, write a second draft yourself and compare the meaning."
     },
     {
       "question": "How does the site stay free, and what about ads?",
-      "answer": "Hosting is paid for by display advertising shown below the tool's results — never inside the tool area or between your sentence and its alternatives. A 2024 [review of paraphrasing tools](https://coolshady.com/2024/06/07/top-50-ai-paraphrasing-tools-for-passive-income-in-2024-ranked-from-best-to-worst) notes that ads around the tool are the common trade-off on free rewriter sites; here they stay after the result, and use of the site is governed by the [terms of use](/terms/)."
+      "answer": "The basic rewriting and text download in the examples are available without signing up. See the [terms of use](/terms/) for the conditions that apply to the site."
     },
     {
       "question": "What should I do if a rewrite changes something it shouldn't?",
-      "answer": "Revert that suggestion with one click — nothing is final until you accept it. If a change breaks a fact the tool should have protected, write to us through the [support page](/support/) and include the exact sentence you entered and the result you expected, so the rule behind it can be fixed."
+      "answer": "Keep a copy of the original and put back any wording that carries a fact. For a reproducible issue, send a short invented example and your chosen register through the [support page](/support/)."
     }
   ],
   "schema": {
