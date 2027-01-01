@@ -80,7 +80,8 @@ export function ChatGptPage({ route }: NativeRouteProps) {
                   <p key="related">
                     For the full rule set and mode details, read the{" "}
                     <a href="/guide/">guide to how the rewriter works</a>. If a rewrite changed your meaning, send
-                    the sentence to the <a href="/support/">support page</a>.
+                    the sentence to the <a href="/support/">support page</a>. For tighter writing, see{" "}
+                    <a href="/guide/">how to shorten a sentence</a>.
                   </p>,
                 ])}
               </Section>

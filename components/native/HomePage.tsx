@@ -138,6 +138,7 @@ export function HomePage() {
           <p>
             Read the <a href="/guide/">guide to how the rewriter works</a> — what it protects, how each mode differs
             and what to do when a result reads wrong — or send the sentence to the <a href="/support/">support page</a>.
+            For tighter writing, see <a href="/guide/">how to shorten a sentence</a>.
           </p>
         </Section>
 
