@@ -207,6 +207,17 @@
       "navLabel": "ChatGPT-Style Check",
       "lastModified": "2026-12-31",
       "canonical": "/sentence-checker-chatgpt/"
+    },
+    {
+      "path": "/sentence-checker/",
+      "contentKey": "sentence-checker",
+      "role": "tool_adjacent",
+      "title": "Free Sentence Checker — Check Wording In Your Browser",
+      "description": "A free sentence checker that reviews wording word by word in your browser. No sign-up, nothing uploaded — see the changes and keep your sentence private.",
+      "index": true,
+      "navLabel": "Sentence Checker",
+      "lastModified": "2027-01-02",
+      "canonical": "/sentence-checker/"
     }
   ],
   "nav": [
