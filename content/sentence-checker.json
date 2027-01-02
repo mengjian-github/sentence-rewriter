@@ -1,0 +1,54 @@
+{
+  "title": "Free Sentence Checker — Check Wording In Your Browser",
+  "description": "A free sentence checker that reviews wording word by word in your browser. No sign-up, nothing uploaded — see the changes and keep your sentence private.",
+  "h1": "Sentence Checker",
+  "heroText": "This sentence checker is a free sentence checker for writers who want a checked wording before a message goes out. Paste one English sentence, choose Concise, Plain or Formal, and compare the result with your original word by word. The check runs on fixed rules inside your browser — nothing is uploaded, no account is needed, and the same sentence always gets the same check. When the rules find no safer wording, the checker says so instead of inventing one. It is not a language model; it is a deterministic rewriter you can audit.",
+  "ctas": [
+    {
+      "label": "Check a sentence now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-is",
+      "title": "What this sentence checker does",
+      "body": "A sentence checker usually means a tool that reviews your wording before you send it. This one does that with a fixed rule library: you paste one sentence, the engine matches known wordy patterns and rewrites them word by word in your browser. Every suggested change is shown against your original, so you can see exactly which words moved, which stayed and which protected details — names, negatives, prices, dates and quotes — were left untouched.\n\nBecause the check is deterministic, you can rerun the same sentence and get the same result. That makes it a checker you can trust and verify, not a generator that offers a different answer each time. It is also a free sentence checker: no sign-up, no payment and no limit on how many sentences you paste. The [sentence rewriter](/#tool) on the home page runs the same engine; this page explains how the check works before you use it."
+    },
+    {
+      "id": "free-and-local",
+      "title": "Free, and the text never leaves your browser",
+      "body": "The check is free in the plain sense: you can paste a sentence and read the result without registering, paying or accepting a trial. It is also local. The rewriting runs in your browser, so the sentence you paste is never uploaded to a server. Nothing about your text is stored, logged or sent anywhere, which is why the checker can be used for drafts you would not hand to a third-party service.\n\nLocal and deterministic also means limited, and the page says so honestly. The rules match English phrasing only; text in another language is returned unchanged. The engine cannot judge tone, ask a clarifying question or restructure a long sentence — it checks wording and protects fixed facts. If you want to read the full rule list, the modes and the limits in detail, the [guide](/guide/) covers all of it."
+    },
+    {
+      "id": "how-the-check-works",
+      "title": "How the check works, word by word",
+      "body": "Paste a sentence such as “Due to the fact that Maya cannot attend, we will postpone the call until May 12.” and run Concise. The checked result begins “Because Maya cannot attend” — four words shorter, with Maya still the person who cannot attend, the negation intact and the date unchanged. The result is shown as a word-level diff, so the check is visible rather than hidden inside a clean rewrite.\n\nEach suggested change is a separate decision: apply one because it tightens the opening, revert another because it touches a phrase you wanted to keep. If the rules find no safe edit, the checker shows your sentence unchanged instead of forcing a rewrite — an honest answer, not a failure. Editing the input clears the previous result, so keep a copy of any version you want to compare."
+    },
+    {
+      "id": "when-to-use-it",
+      "title": "When to use this sentence checker",
+      "body": "The check fits the moment just before sending: an email that starts with a wordy phrase, a request that sounds too blunt, an instruction written in administrative language. Run the sentence through the checker, read the diff, and keep only the changes that help your reader. For contracts, quotations and official wording, compare the result with the approved source and keep the original.\n\nFor open-ended questions — whether a line sounds passive-aggressive, how a paragraph lands — this checker is the wrong tool, and it does not pretend otherwise. It checks wording against fixed rules; it does not reason about meaning. If you have searched for a sentence checker and expected a conversational model, the [ChatGPT comparison page](/sentence-checker-chatgpt/) explains how this local check differs, where a chat model adds something, and what that costs in privacy."
+    },
+    {
+      "id": "check-now",
+      "title": "Run the check now",
+      "body": "Open the [sentence rewriter](/#tool), paste the sentence you were about to send, and choose Concise, Plain or Formal. Compare the first result with your original, check the protected details, and copy the wording you actually want. The check is free, it runs locally, and it shows its work — which is the kind of sentence checker you can put in front of a real message."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this sentence checker really free?",
+      "answer": "Yes. Paste a sentence and read the checked result without signing up, paying or uploading anything. The basic rewriting and the text download are available to every visitor."
+    },
+    {
+      "question": "Is it an AI tool?",
+      "answer": "No. It is a deterministic rewriter: a fixed rule library matches English phrasing and rewrites word by word in your browser. The same sentence and mode always produce the same check, and no language model is involved."
+    },
+    {
+      "question": "Where does my text go?",
+      "answer": "Nowhere. The check runs locally in your browser, so your sentence is never uploaded, stored or sent to a server."
+    }
+  ]
+}
